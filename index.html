@@ -209,6 +209,33 @@
                 </div>
             </div>
 
+            <!-- MODAL KONFIRMASI HAPUS PEGAWAI -->
+            <div x-show="openDeleteModal" x-cloak class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+                <div @click.away="openDeleteModal = false" class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 border border-slate-200 text-center space-y-4">
+                    <div class="w-14 h-14 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center mx-auto shadow-sm">
+                        <i class="fa-solid fa-user-xmark text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-slate-800 text-base">Hapus Data Pegawai?</h3>
+                        <p class="text-xs text-slate-500 mt-1">
+                            Apakah Anda yakin ingin menghapus data pegawai berikut secara permanen?
+                        </p>
+                    </div>
+                    <div x-show="empToDelete" class="bg-red-50 p-3 rounded-xl border border-red-200 text-left text-xs">
+                        <p class="font-bold text-red-900" x-text="empToDelete ? empToDelete.nama : ''"></p>
+                        <p class="text-[11px] text-red-700 font-mono mt-0.5" x-text="empToDelete ? ('NIP. ' + empToDelete.nip) : ''"></p>
+                    </div>
+                    <div class="flex gap-2 pt-2">
+                        <button type="button" @click="openDeleteModal = false" class="w-1/2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2.5 px-4 rounded-xl text-xs transition">
+                            Batal
+                        </button>
+                        <button type="button" @click="executeDeleteEmployee()" class="w-1/2 bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition shadow-md flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-trash-can"></i> Ya, Hapus
+                        </button>
+                    </div>
+                </div>
+            </div>
+
             <!-- CONTAINER YANG AKAN DI-EXPORT KE PDF -->
             <div id="pdfExportContainer" class="space-y-6">
 
@@ -329,7 +356,7 @@
                                 <th class="p-3">NIP (G) & NIK (H)</th>
                                 <th class="p-3">Status (L) / Profesi (M)</th>
                                 <th class="p-3">Pangkat (O) / Jabatan (N)</th>
-                                <th class="p-3 text-center no-print" x-text="userRole === 'admin' ? 'Aksi / Detail & Edit' : 'Detail Pegawai'"></th>
+                                <th class="p-3 text-center no-print" x-text="userRole === 'admin' ? 'Aksi (Detail / Edit / Hapus)' : 'Detail Pegawai'"></th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
@@ -353,11 +380,14 @@
                                     </td>
                                     <td class="p-3 text-center no-print">
                                         <div class="flex items-center justify-center gap-1.5">
-                                            <button @click="showDetailModal(emp)" class="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1.5 rounded-xl font-bold text-xs transition shadow-sm flex items-center gap-1">
+                                            <button @click="showDetailModal(emp)" class="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1.5 rounded-xl font-bold text-xs transition shadow-sm flex items-center gap-1" title="Lihat Detail">
                                                 <i class="fa-solid fa-address-card"></i> Detail
                                             </button>
-                                            <button x-show="userRole === 'admin'" @click="editEmployee(emp)" class="bg-amber-500 hover:bg-amber-600 text-white px-2.5 py-1.5 rounded-xl font-bold text-xs transition shadow-sm flex items-center gap-1">
+                                            <button x-show="userRole === 'admin'" @click="editEmployee(emp)" class="bg-amber-500 hover:bg-amber-600 text-white px-2.5 py-1.5 rounded-xl font-bold text-xs transition shadow-sm flex items-center gap-1" title="Edit Pegawai">
                                                 <i class="fa-solid fa-pen-to-square"></i> Edit
+                                            </button>
+                                            <button x-show="userRole === 'admin'" @click="confirmDeleteEmployee(emp)" class="bg-red-600 hover:bg-red-700 text-white px-2.5 py-1.5 rounded-xl font-bold text-xs transition shadow-sm flex items-center gap-1" title="Hapus Pegawai">
+                                                <i class="fa-solid fa-trash-can"></i> Hapus
                                             </button>
                                         </div>
                                     </td>
@@ -835,9 +865,14 @@
                         </div>
 
                         <div class="flex justify-between items-center pt-3 border-t border-slate-100">
-                            <button x-show="userRole === 'admin'" type="button" @click="openDetailModal = false; editEmployee(selectedEmp)" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold px-4 py-2 rounded-xl transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-pen-to-square"></i> Edit Seluruh Data Pegawai Ini
-                            </button>
+                            <div class="flex items-center gap-2" x-show="userRole === 'admin'">
+                                <button type="button" @click="openDetailModal = false; editEmployee(selectedEmp)" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold px-4 py-2 rounded-xl transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-pen-to-square"></i> Edit Data
+                                </button>
+                                <button type="button" @click="openDetailModal = false; confirmDeleteEmployee(selectedEmp)" class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-trash-can"></i> Hapus Pegawai
+                                </button>
+                            </div>
                             <div x-show="userRole !== 'admin'"></div>
                             <button type="button" @click="openDetailModal = false" class="bg-slate-200 text-slate-700 text-xs font-semibold px-4 py-2 rounded-xl hover:bg-slate-300 transition">Tutup</button>
                         </div>
@@ -1634,6 +1669,8 @@
                 openSpecificModal: false,
                 openSyncModal: false,
                 openPdfSuccessModal: false,
+                openDeleteModal: false,
+                empToDelete: null,
                 lastDownloadedFile: '',
 
                 tempAppName: 'Si-Kep Masharjo I',
@@ -1666,6 +1703,24 @@
 
                 selectedEmp: null,
                 printTimestamp: '',
+
+                confirmDeleteEmployee(emp) {
+                    if (this.userRole !== 'admin' || !emp) return;
+                    this.empToDelete = emp;
+                    this.openDeleteModal = true;
+                },
+
+                async executeDeleteEmployee() {
+                    if (this.userRole !== 'admin' || !this.empToDelete) return;
+                    const target = this.empToDelete;
+                    const idx = this.employees.findIndex(e => e.nip === target.nip && e.nama === target.nama);
+                    if (idx !== -1) {
+                        this.employees.splice(idx, 1);
+                    }
+                    this.openDeleteModal = false;
+                    this.empToDelete = null;
+                    await this.pushToGoogleSheets('delete', target, target.nip);
+                },
 
                 closePdfModalAndReturn() {
                     this.openPdfSuccessModal = false;
@@ -1931,7 +1986,7 @@
                         ...empData,
                         pelatihanList: this.serializeTrainingItems(empData.pelatihanItems)
                     };
-                    this.showToast('Mengirim pembaruan ke Google Spreadsheet...', 'info');
+                    this.showToast(action === 'delete' ? 'Menghapus data dari Google Spreadsheet...' : 'Mengirim pembaruan ke Google Spreadsheet...', 'info');
                     try {
                         await fetch(this.appsScriptUrl, {
                             method: 'POST',
@@ -1943,7 +1998,7 @@
                                 data: payloadEmp
                             })
                         });
-                        this.showToast('Perubahan berhasil dikirim ke Google Spreadsheet!', 'success');
+                        this.showToast(action === 'delete' ? 'Data pegawai berhasil dihapus dari Spreadsheet!' : 'Perubahan berhasil dikirim ke Google Spreadsheet!', 'success');
                     } catch (err) {
                         console.error('Apps Script error:', err);
                         this.showToast('Gagal mengirim ke Spreadsheet.', 'warning');
@@ -1951,10 +2006,10 @@
                 },
 
                 initApp() {
-                    this.savedAdminUser = localStorage.getItem('sikep_admin_user') || 'admin';
-                    this.savedAdminPass = localStorage.getItem('sikep_admin_pass') || 'admin123';
-                    this.savedViewerUser = localStorage.getItem('sikep_viewer_user') || 'user';
-                    this.savedViewerPass = localStorage.getItem('sikep_viewer_pass') || 'user123';
+                    this.savedAdminUser = localStorage.getItem('sikep_admin_user') || 'Kepeguh1';
+                    this.savedAdminPass = localStorage.getItem('sikep_admin_pass') || 'Rahasia29317!';
+                    this.savedViewerUser = localStorage.getItem('sikep_viewer_user') || 'Sikep';
+                    this.savedViewerPass = localStorage.getItem('sikep_viewer_pass') || 'Sikep1234567';
                     
                     this.newUsername = this.savedAdminUser;
                     this.newViewerUser = this.savedViewerUser;
