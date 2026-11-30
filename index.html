@@ -2094,7 +2094,6 @@
                     const savedScriptUrl = localStorage.getItem('sikep_apps_script_url');
                     if (savedScriptUrl) this.appsScriptUrl = savedScriptUrl;
 
-                    // Tarik kredensial terbaru dari Google Sheets terlebih dahulu sebelum login
                     if (this.appsScriptUrl) {
                         await this.fetchCloudCredentials();
                     }
@@ -2759,6 +2758,7 @@
                     if (this.filterPak === 'siap_kp') return list.filter(e => this.isSiapKp(e));
                     if (this.filterPak === 'siap_jab') return list.filter(e => this.isSiapJab(e));
                     if (this.filterPak === 'kurang') return list.filter(e => !this.isSiapKp(e) && !this.isSiapJab(e));
+                    if (this.filterPak === 'nol') return list.filter(e => this.parsePakNum(e.pakPangkat) === 0 && this.parsePakNum(e.pakJabatan) === 0);
                     return list;
                 },
                 get filteredKgbPegawai() {
@@ -2777,10 +2777,19 @@
                     const q = this.searchCuti.toLowerCase();
                     return list.filter(e => e.nama.toLowerCase().includes(q) || e.nip.includes(q));
                 },
+                hasValidPiagam(val) {
+                    if (val === undefined || val === null) return false;
+                    const s = val.toString().trim();
+                    return s !== '' && s !== '-' && s.toLowerCase() !== 'tidak ada' && s.toLowerCase() !== 'belum';
+                },
                 get filteredSatyaPegawai() {
                     let list = this.filteredPegawai;
                     if (this.filterSatya === 'semua') return list;
-                    if (this.filterSatya === 'ada') return list.filter(e => (e.piagam10 && e.piagam10 !== '-') || (e.piagam20 && e.piagam20 !== '-'));
+                    if (this.filterSatya === 'ada') return list.filter(e => this.hasValidPiagam(e.piagam10) || this.hasValidPiagam(e.piagam20) || this.hasValidPiagam(e.piagam30));
+                    if (this.filterSatya === 'p10') return list.filter(e => this.hasValidPiagam(e.piagam10));
+                    if (this.filterSatya === 'p20') return list.filter(e => this.hasValidPiagam(e.piagam20));
+                    if (this.filterSatya === 'p30') return list.filter(e => this.hasValidPiagam(e.piagam30));
+                    if (this.filterSatya === 'belum') return list.filter(e => !this.hasValidPiagam(e.piagam10) && !this.hasValidPiagam(e.piagam20) && !this.hasValidPiagam(e.piagam30));
                     return list;
                 },
                 get availableTrainingYears() {
