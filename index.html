@@ -29,11 +29,19 @@
     <!-- SCREEN LOGIN AUTHENTICATION -->
     <div x-show="!isLoggedIn" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/90 backdrop-blur-sm p-4">
         <div class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-3xl shadow-2xl max-w-md w-full p-8 border border-slate-200 text-center relative overflow-hidden transition-colors duration-200">
-            <div class="bg-emerald-600 text-white w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-500/30">
-                <i class="fa-solid fa-hospital-user text-3xl"></i>
+            <div class="w-16 h-16 flex items-center justify-center mx-auto mb-4 overflow-hidden">
+                <template x-if="appLogoType === 'icon'">
+                    <i :class="appLogoValue" class="text-3xl text-emerald-600"></i>
+                </template>
+                <template x-if="appLogoType === 'emoji'">
+                    <span class="text-3xl" x-text="appLogoValue"></span>
+                </template>
+                <template x-if="appLogoType === 'image'">
+                    <img :src="appLogoValue" alt="Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/64x64/047857/ffffff?text=PKM'">
+                </template>
             </div>
-            <h2 class="text-xl font-extrabold text-slate-800 dark:text-white">Si-Kep Masharjo I</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">Puskesmas Umbulharjo I Kota Yogyakarta</p>
+            <h2 class="text-xl font-extrabold text-slate-800 dark:text-white" x-text="appName">Si-Kep Masharjo I</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-6" x-text="appSubtitle">Puskesmas Umbulharjo I Kota Yogyakarta</p>
 
             <form @submit.prevent="submitLogin()" class="space-y-4 text-left">
                 <div>
@@ -101,15 +109,15 @@
         <header class="bg-slate-900 dark:bg-slate-900 border-b border-slate-800 text-white shadow-md sticky top-0 z-40 transition-colors duration-200">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap justify-between items-center gap-3">
                 <div class="flex items-center gap-3">
-                    <div @click="userRole === 'admin' ? openLogoModal = true : null" :class="userRole === 'admin' ? 'cursor-pointer hover:opacity-80 transition hover:ring-2 hover:ring-emerald-400' : ''" class="bg-emerald-600 p-2 rounded-2xl text-white shadow-md flex items-center justify-center w-14 h-14 relative group shrink-0" title="Klik untuk ubah logo (Admin)">
+                    <div @click="userRole === 'admin' ? openLogoModal = true : null" :class="userRole === 'admin' ? 'cursor-pointer hover:opacity-80 transition hover:ring-2 hover:ring-emerald-400' : ''" class="p-1 rounded-2xl flex items-center justify-center w-14 h-14 relative group shrink-0" title="Klik untuk ubah logo (Admin)">
                         <template x-if="appLogoType === 'icon'">
-                            <i :class="appLogoValue" class="text-2xl"></i>
+                            <i :class="appLogoValue" class="text-2xl text-emerald-400"></i>
                         </template>
                         <template x-if="appLogoType === 'emoji'">
                             <span class="text-2xl" x-text="appLogoValue"></span>
                         </template>
                         <template x-if="appLogoType === 'image'">
-                            <img :src="appLogoValue" alt="Logo" class="w-full h-full object-cover rounded-xl" onerror="this.src='https://placehold.co/56x56/047857/ffffff?text=PKM'">
+                            <img :src="appLogoValue" alt="Logo" class="w-full h-full object-contain rounded-xl" onerror="this.src='https://placehold.co/56x56/047857/ffffff?text=PKM'">
                         </template>
                         <div x-show="userRole === 'admin'" class="absolute inset-0 bg-slate-900/70 rounded-2xl flex items-center justify-center opacity-0 group-hover:opacity-100 transition text-[10px] font-bold text-white">
                             <i class="fa-solid fa-pen"></i>
@@ -1712,8 +1720,8 @@
 
                 appName: 'Si-Kep Masharjo I',
                 appSubtitle: 'Puskesmas Umbulharjo I Kota Yogyakarta',
-                appLogoType: 'icon',
-                appLogoValue: 'fa-solid fa-hospital-user',
+                appLogoType: 'image',
+                appLogoValue: 'https://lh3.googleusercontent.com/d/1tio0e9HY7ZHLhPhgFay8QZOA8jMUF9iT',
 
                 openLogoModal: false,
                 openSettingsModal: false,
@@ -1729,8 +1737,8 @@
 
                 tempAppName: 'Si-Kep Masharjo I',
                 tempAppSubtitle: 'Puskesmas Umbulharjo I Kota Yogyakarta',
-                tempLogoType: 'icon',
-                tempLogoValue: 'fa-solid fa-hospital-user',
+                tempLogoType: 'image',
+                tempLogoValue: 'https://lh3.googleusercontent.com/d/1tio0e9HY7ZHLhPhgFay8QZOA8jMUF9iT',
                 toastMessage: '',
                 toastType: 'info',
 
@@ -2070,7 +2078,7 @@
                     }
                 },
 
-                initApp() {
+                async initApp() {
                     const savedDark = localStorage.getItem('sikep_dark_mode');
                     if (savedDark === 'true') {
                         this.isDarkMode = true;
@@ -2078,6 +2086,17 @@
                     } else {
                         this.isDarkMode = false;
                         document.documentElement.classList.remove('dark');
+                    }
+
+                    const savedSyncUrl = localStorage.getItem('sikep_sync_csv_url');
+                    if (savedSyncUrl) this.syncUrl = savedSyncUrl;
+                    
+                    const savedScriptUrl = localStorage.getItem('sikep_apps_script_url');
+                    if (savedScriptUrl) this.appsScriptUrl = savedScriptUrl;
+
+                    // Tarik kredensial terbaru dari Google Sheets terlebih dahulu sebelum login
+                    if (this.appsScriptUrl) {
+                        await this.fetchCloudCredentials();
                     }
 
                     this.savedAdminUser = localStorage.getItem('sikep_admin_user') || 'Kepeguh1';
@@ -2109,21 +2128,11 @@
                         this.isLoggedIn = true; 
                         this.userRole = savedRole;
                     }
-                    
-                    const savedSyncUrl = localStorage.getItem('sikep_sync_csv_url');
-                    if (savedSyncUrl) this.syncUrl = savedSyncUrl;
-                    
-                    const savedScriptUrl = localStorage.getItem('sikep_apps_script_url');
-                    if (savedScriptUrl) this.appsScriptUrl = savedScriptUrl;
 
                     const savedInterval = localStorage.getItem('sikep_autosync_interval');
                     if (savedInterval !== null) this.autoSyncInterval = parseInt(savedInterval);
 
                     this.loadSampleData();
-
-                    if (this.appsScriptUrl) {
-                        this.fetchCloudCredentials();
-                    }
 
                     if (this.syncUrl) {
                         this.syncDataFromSpreadsheet(true);
