@@ -37,16 +37,16 @@
 </head>
 <body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200" x-data="sikepApp()" x-init="initApp()">
 
-    <!-- SCREEN LOGIN AUTHENTICATION -->
-    <div x-show="!isLoggedIn" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-tr from-sky-100 via-emerald-100 to-teal-50 dark:from-slate-900 dark:via-teal-950 dark:to-emerald-950 backdrop-blur-xl p-4 overflow-hidden">
-        <!-- Decorative dynamic gradient orbs with bright, luminous lighting -->
-        <div class="absolute -top-24 -left-24 w-96 h-96 bg-emerald-300/60 dark:bg-emerald-400/20 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
-        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-sky-300/60 dark:bg-teal-400/20 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-amber-200/50 dark:bg-red-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- SCREEN LOGIN AUTHENTICATION (GRADASI PENCAHAYAAN DARI TENGAH YANG NYAMAN) -->
+    <div x-show="!isLoggedIn" style="background: radial-gradient(circle at center, #F0FDF4 0%, #DCFCE7 35%, #059669 75%, #064E3B 100%);" class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden">
+        <!-- Decorative dynamic soft orbs radiating from the center -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-300/30 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-teal-400/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-emerald-950/40 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div class="bg-gradient-to-b from-white via-[#F0FDF4] to-[#D1FAE5] backdrop-blur-2xl rounded-3xl shadow-2xl max-w-sm w-full p-6 border border-emerald-200/90 text-center relative overflow-hidden transition-colors duration-200 shadow-emerald-900/15">
+        <div class="bg-gradient-to-b from-white via-[#F0FDF4] to-[#D1FAE5] backdrop-blur-2xl rounded-3xl shadow-2xl max-w-sm w-full p-6 border border-emerald-200/90 text-center relative overflow-hidden transition-colors duration-200 shadow-emerald-950/40">
             <!-- Top glowing accent line -->
-            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-red-500 via-emerald-500 to-teal-400"></div>
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600"></div>
 
             <div class="w-16 h-16 flex items-center justify-center mx-auto mb-3 overflow-hidden relative z-10 transition transform hover:scale-105">
                 <template x-if="appLogoType === 'icon'">
@@ -63,7 +63,7 @@
             <div class="relative z-10 mb-4">
                 <h2 class="text-xl font-black text-red-600 tracking-wide text-outline-white">Si-Kep Masharjo I</h2>
                 <p class="text-[11px] font-bold text-slate-900 mt-0.5">Sistem Informasi Kepegawaian</p>
-                <p class="text-[11px] font-extrabold text-emerald-950">Puskesmas Umbulharjo 1</p>
+                <p class="text-[11px] font-extrabold text-emerald-700">Puskesmas Umbulharjo 1</p>
             </div>
 
             <form @submit.prevent="submitLogin()" class="space-y-3 text-left relative z-10">
@@ -89,7 +89,7 @@
                         </button>
                     </div>
                     <div class="text-right mt-1">
-                        <button type="button" @click="showForgotHelp = true" class="text-[10px] text-emerald-950 font-extrabold hover:underline">
+                        <button type="button" @click="showForgotHelp = true" class="text-[10px] text-red-600 hover:text-red-700 font-extrabold hover:underline">
                             Lupa kata sandi?
                         </button>
                     </div>
@@ -212,7 +212,7 @@
         <!-- Menu Tab Navigation -->
         <nav class="bg-white dark:bg-slate-900 dark:border-slate-800 border-b border-slate-200 sticky top-16 z-30 shadow-sm transition-colors duration-200">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex overflow-x-auto gap-1 py-2 scrollbar-none">
-                <template x-for="tab in tabs" :key="tab.id">
+                <template x-for="tab in visibleTabs" :key="tab.id">
                     <button @click="activeTab = tab.id" 
                             :class="activeTab === tab.id ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border-emerald-600 font-bold' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 border-transparent'" 
                             class="flex items-center gap-2 px-4 py-2 text-xs rounded-xl border-b-2 whitespace-nowrap transition">
@@ -302,63 +302,63 @@
             <!-- TAB 1: DASHBOARD OVERVIEW -->
             <div x-show="activeTab === 'dashboard'" class="space-y-6">
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div class="bg-white dark:bg-slate-900 dark:border-slate-800 p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between transition-colors duration-200">
+                    <div class="bg-gradient-to-br from-blue-50 via-white to-blue-100/60 dark:from-slate-900 dark:to-blue-950/40 p-5 rounded-3xl border border-blue-200 dark:border-blue-900/60 shadow-md flex items-center justify-between transition-transform duration-200 hover:scale-[1.02]">
                         <div>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Total Pegawai</p>
-                            <h3 class="text-2xl font-black text-slate-800 dark:text-white" x-text="employees.length"></h3>
+                            <p class="text-xs text-blue-800 dark:text-blue-300 font-extrabold uppercase tracking-wider">Total Pegawai</p>
+                            <h3 class="text-3xl font-black text-blue-950 dark:text-white mt-1" x-text="employees.length"></h3>
                         </div>
-                        <div class="bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 p-3 rounded-2xl">
+                        <div class="bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-4 rounded-2xl shadow-lg shadow-blue-600/30">
                             <i class="fa-solid fa-users text-xl"></i>
                         </div>
                     </div>
-                    <div class="bg-white dark:bg-slate-900 dark:border-slate-800 p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between transition-colors duration-200">
+                    <div class="bg-gradient-to-br from-emerald-50 via-white to-emerald-100/60 dark:from-slate-900 dark:to-emerald-950/40 p-5 rounded-3xl border border-emerald-200 dark:border-emerald-900/60 shadow-md flex items-center justify-between transition-transform duration-200 hover:scale-[1.02]">
                         <div>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Status PNS</p>
-                            <h3 class="text-2xl font-black text-emerald-600 dark:text-emerald-400" x-text="employees.filter(e => e.status === 'PNS').length"></h3>
+                            <p class="text-xs text-emerald-800 dark:text-emerald-300 font-extrabold uppercase tracking-wider">Status PNS</p>
+                            <h3 class="text-3xl font-black text-emerald-950 dark:text-white mt-1" x-text="employees.filter(e => e.status === 'PNS').length"></h3>
                         </div>
-                        <div class="bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 p-3 rounded-2xl">
+                        <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-4 rounded-2xl shadow-lg shadow-emerald-600/30">
                             <i class="fa-solid fa-user-shield text-xl"></i>
                         </div>
                     </div>
-                    <div class="bg-white dark:bg-slate-900 dark:border-slate-800 p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between transition-colors duration-200">
+                    <div class="bg-gradient-to-br from-amber-50 via-white to-amber-100/60 dark:from-slate-900 dark:to-amber-950/40 p-5 rounded-3xl border border-amber-200 dark:border-amber-900/60 shadow-md flex items-center justify-between transition-transform duration-200 hover:scale-[1.02]">
                         <div>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Status PPPK / Lainnya</p>
-                            <h3 class="text-2xl font-black text-amber-600 dark:text-amber-400" x-text="employees.filter(e => e.status !== 'PNS').length"></h3>
+                            <p class="text-xs text-amber-800 dark:text-amber-300 font-extrabold uppercase tracking-wider">Status PPPK / Lainnya</p>
+                            <h3 class="text-3xl font-black text-amber-950 dark:text-white mt-1" x-text="employees.filter(e => e.status !== 'PNS').length"></h3>
                         </div>
-                        <div class="bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 p-3 rounded-2xl">
+                        <div class="bg-gradient-to-br from-amber-500 to-orange-600 text-white p-4 rounded-2xl shadow-lg shadow-amber-500/30">
                             <i class="fa-solid fa-user-clock text-xl"></i>
                         </div>
                     </div>
-                    <div class="bg-white dark:bg-slate-900 dark:border-slate-800 p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between transition-colors duration-200">
+                    <div class="bg-gradient-to-br from-rose-50 via-white to-rose-100/60 dark:from-slate-900 dark:to-rose-950/40 p-5 rounded-3xl border border-rose-200 dark:border-rose-900/60 shadow-md flex items-center justify-between transition-transform duration-200 hover:scale-[1.02]">
                         <div>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">SIP Perlu Proses</p>
-                            <h3 class="text-2xl font-black text-red-600 dark:text-red-400" x-text="employees.filter(e => e.statusSip === 'Segera Proses' || e.statusSip === 'Habis').length"></h3>
+                            <p class="text-xs text-rose-800 dark:text-rose-300 font-extrabold uppercase tracking-wider">SIP Perlu Proses</p>
+                            <h3 class="text-3xl font-black text-rose-950 dark:text-white mt-1" x-text="employees.filter(e => e.statusSip === 'Segera Proses' || e.statusSip === 'Habis').length"></h3>
                         </div>
-                        <div class="bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 p-3 rounded-2xl">
+                        <div class="bg-gradient-to-br from-rose-600 to-red-700 text-white p-4 rounded-2xl shadow-lg shadow-rose-600/30">
                             <i class="fa-solid fa-id-card-clip text-xl"></i>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4 transition-colors duration-200">
-                    <div class="flex justify-between items-center border-b dark:border-slate-800 pb-3">
+                <div class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-3xl border border-slate-200 shadow-lg p-6 space-y-4 transition-colors duration-200">
+                    <div class="flex justify-between items-center border-b dark:border-slate-800 pb-4">
                         <div>
-                            <h3 class="font-bold text-slate-800 dark:text-white text-sm flex items-center gap-2">
+                            <h3 class="font-black text-slate-900 dark:text-white text-base flex items-center gap-2">
                                 <i class="fa-solid fa-stethoscope text-emerald-600"></i> Rekapitulasi Jumlah Berdasarkan Profesi
                             </h3>
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Distribusi tenaga kerja di Puskesmas Umbulharjo I</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Distribusi tenaga kerja di Puskesmas Umbulharjo I</p>
                         </div>
-                        <span class="bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold px-3 py-1 rounded-full" x-text="professionStats.length + ' Kategori Profesi'"></span>
+                        <span class="bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-black px-3.5 py-1 rounded-full shadow-xs" x-text="professionStats.length + ' Kategori Profesi'"></span>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
                         <template x-for="prof in professionStats" :key="prof.name">
-                            <div class="bg-slate-50 dark:bg-slate-800/60 dark:border-slate-700 border border-slate-200 rounded-2xl p-4 flex items-center justify-between hover:border-emerald-500 transition">
+                            <div class="bg-gradient-to-br from-slate-50 via-white to-emerald-50/30 dark:from-slate-800 dark:to-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex items-center justify-between hover:border-emerald-500 shadow-sm transition hover:scale-[1.01]">
                                 <div>
-                                    <p class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate max-w-[180px]" x-text="prof.name"></p>
-                                    <p class="text-[10px] text-slate-400">Total Pegawai</p>
+                                    <p class="text-xs font-black text-slate-800 dark:text-slate-100 truncate max-w-[170px]" x-text="prof.name"></p>
+                                    <p class="text-[10px] text-slate-400 font-semibold mt-0.5">Total Pegawai</p>
                                 </div>
-                                <div class="bg-emerald-600 text-white font-black text-sm w-9 h-9 rounded-xl flex items-center justify-center shadow-sm" x-text="prof.count"></div>
+                                <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white font-black text-sm w-10 h-10 rounded-xl flex items-center justify-center shadow-md shadow-emerald-600/30" x-text="prof.count"></div>
                             </div>
                         </template>
                     </div>
@@ -367,15 +367,15 @@
 
             <!-- TAB 2: DATA PEGAWAI -->
             <div x-show="activeTab === 'pegawai'" class="space-y-4">
-                <div class="flex flex-wrap justify-between items-center gap-3 bg-white dark:bg-slate-900 dark:border-slate-800 p-4 rounded-2xl border border-slate-200 shadow-sm no-print transition-colors duration-200">
+                <div class="flex flex-wrap justify-between items-center gap-3 bg-white dark:bg-slate-900 dark:border-slate-800 p-4 rounded-3xl border border-slate-200 shadow-lg no-print transition-colors duration-200">
                     <div class="flex flex-wrap items-center gap-2 flex-grow">
                         <div class="relative w-full sm:w-72">
-                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400"><i class="fa-solid fa-search text-xs"></i></span>
-                            <input type="text" x-model="search" placeholder="Cari nama, NIP, atau profesi..." class="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400"><i class="fa-solid fa-search text-xs"></i></span>
+                            <input type="text" x-model="search" placeholder="Cari nama, NIP, atau profesi..." class="w-full pl-9 pr-3 py-2.5 bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-2xl text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none shadow-inner">
                         </div>
 
                         <div>
-                            <select x-model="filterStatusPegawai" class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <select x-model="filterStatusPegawai" class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border border-slate-200 rounded-2xl px-3.5 py-2.5 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-inner">
                                 <option value="semua">Semua Status (PNS/PPPK/Lainnya)</option>
                                 <option value="PNS">PNS</option>
                                 <option value="PPPK">PPPK</option>
@@ -385,7 +385,7 @@
                         </div>
 
                         <div>
-                            <select x-model="filterProfesiPegawai" class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <select x-model="filterProfesiPegawai" class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border border-slate-200 rounded-2xl px-3.5 py-2.5 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-inner">
                                 <option value="semua">Semua Profesi</option>
                                 <template x-for="prof in professionStats" :key="prof.name">
                                     <option :value="prof.name" x-text="prof.name + ' (' + prof.count + ')'"></option>
@@ -394,50 +394,54 @@
                         </div>
                     </div>
 
-                    <div class="text-xs font-bold text-slate-500 dark:text-slate-400">
-                        Total Ditampilkan: <span class="text-emerald-600 dark:text-emerald-400" x-text="filteredPegawai.length"></span> pegawai
+                    <div class="text-xs font-black text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3.5 py-2 rounded-2xl">
+                        Total Ditampilkan: <span class="text-emerald-700 dark:text-emerald-400" x-text="filteredPegawai.length"></span> pegawai
                     </div>
                 </div>
 
-                <div class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto transition-colors duration-200">
+                <div class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-3xl border border-slate-200 shadow-lg overflow-x-auto transition-colors duration-200">
                     <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-                        <thead class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
+                        <thead class="bg-gradient-to-r from-slate-100 via-slate-50 to-emerald-50/50 dark:from-slate-800 dark:to-slate-900 dark:border-slate-700 border-b border-slate-200 text-slate-800 dark:text-slate-200 font-black uppercase text-[10px] tracking-wider">
                             <tr>
-                                <th class="p-3">Nama Pegawai (B) & TTL (C)</th>
-                                <th class="p-3">NIP (G) & NIK (H)</th>
-                                <th class="p-3">Status (L) / Profesi (M)</th>
-                                <th class="p-3">Pangkat (O) / Jabatan (N)</th>
-                                <th class="p-3 text-center no-print" x-text="userRole === 'admin' ? 'Aksi (Detail / Edit / Hapus)' : 'Detail Pegawai'"></th>
+                                <th class="p-4">Nama Pegawai & TTL</th>
+                                <th class="p-4">NIP & NIK</th>
+                                <th class="p-4">Status & Profesi</th>
+                                <th class="p-4">Pangkat & Jabatan</th>
+                                <th class="p-4 text-center no-print" x-text="userRole === 'admin' ? 'Aksi (Detail / Edit / Hapus)' : 'Detail Pegawai'"></th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                             <template x-for="emp in filteredPegawai" :key="emp.nip">
-                                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition">
-                                    <td class="p-3">
-                                        <p class="font-bold text-slate-800 dark:text-white" x-text="emp.nama"></p>
-                                        <p class="text-[10px] text-slate-400" x-text="emp.ttl || '-'"></p>
+                                <tr class="hover:bg-emerald-50/40 dark:hover:bg-slate-800/60 transition">
+                                    <td class="p-4">
+                                        <div class="bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-500/20 dark:via-teal-500/10 border-l-4 border-emerald-600 p-2.5 rounded-r-2xl shadow-xs">
+                                            <p class="font-black text-slate-900 dark:text-white text-xs" x-text="emp.nama"></p>
+                                            <p class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold mt-0.5" x-text="emp.ttl || '-'"></p>
+                                        </div>
                                     </td>
-                                    <td class="p-3">
-                                        <p class="font-mono text-slate-700 dark:text-slate-300" x-text="'NIP. ' + emp.nip"></p>
-                                        <p class="text-[10px] text-slate-400" x-text="'NIK. ' + (emp.nik || '-')"></p>
+                                    <td class="p-4">
+                                        <p class="font-mono font-bold text-slate-800 dark:text-slate-200" x-text="'NIP. ' + emp.nip"></p>
+                                        <p class="font-mono text-[10px] text-slate-400 mt-0.5" x-text="'NIK. ' + (emp.nik || '-')"></p>
                                     </td>
-                                    <td class="p-3">
-                                        <p class="font-bold text-slate-700 dark:text-slate-200" x-text="emp.profesi"></p>
-                                        <span class="inline-block bg-slate-100 dark:bg-slate-800 dark:text-slate-300 text-slate-700 px-2 py-0.5 rounded text-[10px] font-semibold" x-text="emp.status"></span>
+                                    <td class="p-4">
+                                        <div class="space-y-1">
+                                            <span class="inline-block bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 px-2.5 py-0.5 rounded-full text-[10px] font-black" x-text="emp.status"></span>
+                                            <p class="font-bold text-slate-800 dark:text-slate-200" x-text="emp.profesi"></p>
+                                        </div>
                                     </td>
-                                    <td class="p-3">
-                                        <p class="font-semibold text-slate-800 dark:text-slate-200" x-text="emp.pangkat || '-'"></p>
-                                        <p class="text-[10px] text-slate-400" x-text="emp.jabatan || '-'"></p>
+                                    <td class="p-4">
+                                        <p class="font-black text-slate-900 dark:text-white" x-text="emp.pangkat || '-'"></p>
+                                        <p class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold mt-0.5" x-text="emp.jabatan || '-'"></p>
                                     </td>
-                                    <td class="p-3 text-center no-print">
-                                        <div class="flex items-center justify-center gap-1.5">
-                                            <button @click="showDetailModal(emp)" class="bg-blue-600 hover:bg-blue-700 text-white w-8 h-8 rounded-xl font-bold text-xs transition shadow-sm flex items-center justify-center" title="Lihat Detail Pegawai">
+                                    <td class="p-4 text-center no-print">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <button @click="showDetailModal(emp)" class="bg-blue-600 hover:bg-blue-700 text-white w-9 h-9 rounded-2xl font-bold text-xs transition shadow-md shadow-blue-600/30 flex items-center justify-center hover:scale-105" title="Lihat Detail Pegawai">
                                                 <i class="fa-solid fa-address-card"></i>
                                             </button>
-                                            <button x-show="userRole === 'admin'" @click="editEmployee(emp)" class="bg-amber-500 hover:bg-amber-600 text-white w-8 h-8 rounded-xl font-bold text-xs transition shadow-sm flex items-center justify-center" title="Edit Data Pegawai">
+                                            <button x-show="userRole === 'admin'" @click="editEmployee(emp)" class="bg-amber-500 hover:bg-amber-600 text-white w-9 h-9 rounded-2xl font-bold text-xs transition shadow-md shadow-amber-500/30 flex items-center justify-center hover:scale-105" title="Edit Data Pegawai">
                                                 <i class="fa-solid fa-pen-to-square"></i>
                                             </button>
-                                            <button x-show="userRole === 'admin'" @click="confirmDeleteEmployee(emp)" class="bg-red-600 hover:bg-red-700 text-white w-8 h-8 rounded-xl font-bold text-xs transition shadow-sm flex items-center justify-center" title="Hapus Data Pegawai">
+                                            <button x-show="userRole === 'admin'" @click="confirmDeleteEmployee(emp)" class="bg-red-600 hover:bg-red-700 text-white w-9 h-9 rounded-2xl font-bold text-xs transition shadow-md shadow-red-600/30 flex items-center justify-center hover:scale-105" title="Hapus Data Pegawai">
                                                 <i class="fa-solid fa-trash-can"></i>
                                             </button>
                                         </div>
@@ -451,12 +455,17 @@
 
             <!-- TAB 3: PENJAGAAN KGB -->
             <div x-show="activeTab === 'kgb'" class="space-y-4">
-                <div class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto p-4 transition-colors duration-200">
-                    <div class="flex flex-wrap justify-between items-center gap-3 mb-4 no-print">
-                        <h3 class="font-bold text-slate-800 dark:text-white text-sm"><i class="fa-solid fa-clock-rotate-left text-emerald-600 mr-2"></i>Penjagaan Kenaikan Gaji Berkala (KGB)</h3>
-                        <div class="flex items-center gap-2">
-                            <label class="text-xs font-semibold text-slate-600 dark:text-slate-400">Filter Siklus:</label>
-                            <select x-model="filterKgb" class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <div class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-3xl border border-slate-200 shadow-lg overflow-x-auto p-6 transition-colors duration-200">
+                    <div class="flex flex-wrap justify-between items-center gap-3 mb-6 pb-4 border-b border-slate-200 dark:border-slate-800 no-print">
+                        <div>
+                            <h3 class="font-black text-slate-900 dark:text-white text-base flex items-center gap-2">
+                                <i class="fa-solid fa-clock-rotate-left text-purple-600"></i> Penjagaan Kenaikan Gaji Berkala (KGB)
+                            </h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pemantauan siklus dan estimasi jadwal kenaikan gaji berkala</p>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <label class="text-xs font-extrabold text-slate-700 dark:text-slate-300">Filter Siklus:</label>
+                            <select x-model="filterKgb" class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border border-slate-200 rounded-2xl px-3.5 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-500 shadow-inner">
                                 <option value="semua">Semua Siklus</option>
                                 <option value="Ganjil">Siklus Ganjil</option>
                                 <option value="Genap">Siklus Genap</option>
@@ -464,29 +473,36 @@
                         </div>
                     </div>
                     <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-                        <thead class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
+                        <thead class="bg-gradient-to-r from-purple-50 via-white to-slate-50 dark:from-slate-800 dark:to-slate-900 dark:border-slate-700 border-b border-slate-200 text-slate-800 dark:text-slate-200 font-black uppercase text-[10px] tracking-wider">
                             <tr>
-                                <th class="p-3">Nama & NIP</th>
-                                <th class="p-3">TMT CPNS (Kolom S)</th>
-                                <th class="p-3">Siklus KGB</th>
-                                <th class="p-3">Estimasi KGB Berikutnya</th>
-                                <th x-show="userRole === 'admin'" class="p-3 text-center no-print">Aksi</th>
+                                <th class="p-4">Nama Pegawai & NIP</th>
+                                <th class="p-4">TMT CPNS</th>
+                                <th class="p-4">Siklus KGB</th>
+                                <th class="p-4">Estimasi KGB Berikutnya</th>
+                                <th x-show="userRole === 'admin'" class="p-4 text-center no-print">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                             <template x-for="emp in filteredKgbPegawai" :key="emp.nip">
-                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                                    <td class="p-3">
-                                        <p class="font-bold text-slate-800 dark:text-white" x-text="emp.nama"></p>
-                                        <p class="font-mono text-[10px] text-slate-400" x-text="emp.nip"></p>
+                                <tr class="hover:bg-purple-50/40 dark:hover:bg-slate-800/60 transition">
+                                    <td class="p-4">
+                                        <div class="bg-gradient-to-r from-purple-500/10 via-indigo-500/5 to-transparent dark:from-purple-500/20 dark:via-indigo-500/10 border-l-4 border-purple-600 p-2.5 rounded-r-2xl shadow-xs">
+                                            <p class="font-black text-slate-900 dark:text-white text-xs" x-text="emp.nama"></p>
+                                            <p class="font-mono text-[10px] text-purple-700 dark:text-purple-300 font-bold mt-0.5" x-text="'NIP. ' + emp.nip"></p>
+                                        </div>
                                     </td>
-                                    <td class="p-3" x-text="emp.tmtCpns || '-'"></td>
-                                    <td class="p-3">
-                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold" :class="emp.siklusKgb === 'Ganjil' ? 'bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300' : 'bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300'" x-text="emp.siklusKgb"></span>
+                                    <td class="p-4 font-bold text-slate-800 dark:text-slate-200" x-text="emp.tmtCpns || '-'"></td>
+                                    <td class="p-4">
+                                        <span class="px-3 py-1 rounded-xl text-[10px] font-black shadow-xs inline-block" :class="emp.siklusKgb === 'Ganjil' ? 'bg-purple-100 dark:bg-purple-950/70 text-purple-800 dark:text-purple-300 border border-purple-300 dark:border-purple-800' : 'bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border border-blue-300 dark:border-blue-800'" x-text="'Siklus ' + emp.siklusKgb"></span>
                                     </td>
-                                    <td class="p-3 font-semibold text-emerald-700 dark:text-emerald-400" x-text="emp.nextKgbBulanTahun"></td>
-                                    <td x-show="userRole === 'admin'" class="p-3 text-center no-print">
-                                        <button @click="openModalSpecific(emp, 'kgb')" class="bg-amber-500 hover:bg-amber-600 text-white w-8 h-8 rounded-xl text-xs font-semibold inline-flex items-center justify-center shadow-sm transition" title="Edit TMT CPNS"><i class="fa-solid fa-pen-to-square"></i></button>
+                                    <td class="p-4">
+                                        <div class="inline-flex items-center gap-1.5 bg-gradient-to-br from-emerald-100 via-emerald-50 to-teal-100 dark:from-emerald-950/70 dark:to-teal-900/50 border border-emerald-300 dark:border-emerald-700 rounded-xl px-3 py-1.5 shadow-sm">
+                                            <i class="fa-solid fa-calendar-check text-emerald-600 dark:text-emerald-400"></i>
+                                            <span class="font-black text-emerald-950 dark:text-emerald-100 text-xs" x-text="emp.nextKgbBulanTahun"></span>
+                                        </div>
+                                    </td>
+                                    <td x-show="userRole === 'admin'" class="p-4 text-center no-print">
+                                        <button @click="openModalSpecific(emp, 'kgb')" class="bg-purple-600 hover:bg-purple-700 text-white w-9 h-9 rounded-2xl text-xs font-bold inline-flex items-center justify-center shadow-md shadow-purple-600/30 transition hover:scale-105" title="Edit TMT CPNS"><i class="fa-solid fa-pen-to-square"></i></button>
                                     </td>
                                 </tr>
                             </template>
@@ -497,12 +513,17 @@
 
             <!-- TAB 4: LEGALITAS SIP / STR -->
             <div x-show="activeTab === 'sipsr'" class="space-y-4">
-                <div class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto p-4 transition-colors duration-200">
-                    <div class="flex flex-wrap justify-between items-center gap-3 mb-4 no-print">
-                        <h3 class="font-bold text-slate-800 dark:text-white text-sm"><i class="fa-solid fa-id-card-clip text-blue-600 mr-2"></i>Legalitas SIP (Kolom W-X) & STR (Kolom Y-Z)</h3>
-                        <div class="flex items-center gap-2">
-                            <label class="text-xs font-semibold text-slate-600 dark:text-slate-400">Filter Status SIP:</label>
-                            <select x-model="filterSip" class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <div class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-3xl border border-slate-200 shadow-lg overflow-x-auto p-6 transition-colors duration-200">
+                    <div class="flex flex-wrap justify-between items-center gap-3 mb-6 pb-4 border-b border-slate-200 dark:border-slate-800 no-print">
+                        <div>
+                            <h3 class="font-black text-slate-900 dark:text-white text-base flex items-center gap-2">
+                                <i class="fa-solid fa-id-card-clip text-blue-600"></i> Legalitas SIP & STR Pegawai
+                            </h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pemantauan masa berlaku Surat Izin Praktik (SIP) dan Surat Tanda Registrasi (STR)</p>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <label class="text-xs font-extrabold text-slate-700 dark:text-slate-300">Filter Status SIP:</label>
+                            <select x-model="filterSip" class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border border-slate-200 rounded-2xl px-3.5 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-inner">
                                 <option value="semua">Semua Status</option>
                                 <option value="Aman">Aman</option>
                                 <option value="Segera Proses">Segera Proses (&lt;= 6 Bln)</option>
@@ -512,35 +533,41 @@
                         </div>
                     </div>
                     <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-                        <thead class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
+                        <thead class="bg-gradient-to-r from-blue-50 via-white to-slate-50 dark:from-slate-800 dark:to-slate-900 dark:border-slate-700 border-b border-slate-200 text-slate-800 dark:text-slate-200 font-black uppercase text-[10px] tracking-wider">
                             <tr>
-                                <th class="p-3">Nama & Profesi</th>
-                                <th class="p-3">No. SIP (W) / Exp (X)</th>
-                                <th class="p-3">No. STR (Y) / Exp (Z)</th>
-                                <th class="p-3">Status SIP</th>
-                                <th x-show="userRole === 'admin'" class="p-3 text-center no-print">Edit SIP & STR</th>
+                                <th class="p-4">Nama & Profesi</th>
+                                <th class="p-4">No. SIP & Exp. SIP</th>
+                                <th class="p-4">No. STR & Exp. STR</th>
+                                <th class="p-4">Status SIP</th>
+                                <th x-show="userRole === 'admin'" class="p-4 text-center no-print">Edit SIP & STR</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                             <template x-for="emp in filteredSipPegawai" :key="emp.nip">
-                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                                    <td class="p-3">
-                                        <p class="font-bold text-slate-800 dark:text-white" x-text="emp.nama"></p>
-                                        <p class="text-[10px] text-slate-400" x-text="emp.profesi"></p>
+                                <tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/60 transition">
+                                    <td class="p-4">
+                                        <div class="bg-gradient-to-r from-blue-500/10 via-sky-500/5 to-transparent dark:from-blue-500/20 dark:via-sky-500/10 border-l-4 border-blue-600 p-2.5 rounded-r-2xl shadow-xs">
+                                            <p class="font-black text-slate-900 dark:text-white text-xs" x-text="emp.nama"></p>
+                                            <p class="text-[10px] text-blue-700 dark:text-blue-300 font-bold mt-0.5" x-text="emp.profesi"></p>
+                                        </div>
                                     </td>
-                                    <td class="p-3">
-                                        <p class="font-semibold text-slate-800 dark:text-slate-200" x-text="emp.noSip || '-'"></p>
-                                        <p class="text-[10px] text-slate-400" x-text="'Exp: ' + (emp.expSip || '-')"></p>
+                                    <td class="p-4">
+                                        <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2 shadow-2xs">
+                                            <p class="font-mono font-bold text-slate-800 dark:text-slate-200" x-text="emp.noSip || '-'"></p>
+                                            <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5" x-text="'Exp: ' + (emp.expSip || '-')"></p>
+                                        </div>
                                     </td>
-                                    <td class="p-3">
-                                        <p class="font-semibold text-slate-800 dark:text-slate-200" x-text="emp.noStr || '-'"></p>
-                                        <p class="text-[10px] text-slate-400" x-text="'Exp: ' + (emp.expStr || '-')"></p>
+                                    <td class="p-4">
+                                        <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2 shadow-2xs">
+                                            <p class="font-mono font-bold text-slate-800 dark:text-slate-200" x-text="emp.noStr || '-'"></p>
+                                            <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5" x-text="'Exp: ' + (emp.expStr || '-')"></p>
+                                        </div>
                                     </td>
-                                    <td class="p-3">
-                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold" :class="emp.statusSip === 'Aman' ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300' : (emp.statusSip === 'Segera Proses' ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300' : 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300')" x-text="emp.statusSip"></span>
+                                    <td class="p-4">
+                                        <span class="px-3 py-1.5 rounded-xl text-[10px] font-black shadow-xs inline-block" :class="emp.statusSip === 'Aman' ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800' : (emp.statusSip === 'Segera Proses' ? 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800' : 'bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800')" x-text="emp.statusSip"></span>
                                     </td>
-                                    <td x-show="userRole === 'admin'" class="p-3 text-center no-print">
-                                        <button @click="openModalSpecific(emp, 'sipsr')" class="bg-blue-600 hover:bg-blue-700 text-white w-8 h-8 rounded-xl text-xs font-semibold inline-flex items-center justify-center shadow-sm transition" title="Edit SIP & STR"><i class="fa-solid fa-pen-to-square"></i></button>
+                                    <td x-show="userRole === 'admin'" class="p-4 text-center no-print">
+                                        <button @click="openModalSpecific(emp, 'sipsr')" class="bg-blue-600 hover:bg-blue-700 text-white w-9 h-9 rounded-2xl text-xs font-bold inline-flex items-center justify-center shadow-md shadow-blue-600/30 transition hover:scale-105" title="Edit SIP & STR"><i class="fa-solid fa-pen-to-square"></i></button>
                                     </td>
                                 </tr>
                             </template>
@@ -551,52 +578,72 @@
 
             <!-- TAB 5: HAK CUTI -->
             <div x-show="activeTab === 'cuti'" class="space-y-4">
-                <div class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto p-4 transition-colors duration-200">
-                    <div class="flex flex-wrap justify-between items-center gap-3 mb-4 no-print">
-                        <h3 class="font-bold text-slate-800 dark:text-white text-sm"><i class="fa-solid fa-calendar-days text-amber-600 mr-2"></i>Manajemen Hak Cuti Pegawai (Kolom AA-AB)</h3>
-                        <div class="relative max-w-xs w-full">
-                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400"><i class="fa-solid fa-search text-xs"></i></span>
-                            <input type="text" x-model="searchCuti" placeholder="Cari pegawai di Hak Cuti..." class="w-full pl-9 pr-3 py-1.5 bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                <div class="bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-amber-600/10 dark:from-slate-900 dark:to-amber-950/30 p-6 rounded-3xl border border-amber-200 dark:border-amber-900/60 shadow-lg space-y-4">
+                    <div class="flex flex-wrap justify-between items-center gap-3 pb-4 border-b border-amber-200 dark:border-amber-800">
+                        <div>
+                            <h3 class="font-black text-slate-900 dark:text-white text-base flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-days text-amber-600"></i> Manajemen Hak Cuti Pegawai
+                            </h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Rekapitulasi kuota, cuti terpakai, dan sisa hak cuti tahunan (Tersinkronisasi otomatis via Spreadsheet & Apps Script)</p>
+                        </div>
+                        <div class="relative max-w-xs w-full sm:w-72">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400"><i class="fa-solid fa-search text-xs"></i></span>
+                            <input type="text" x-model="searchCuti" placeholder="Cari pegawai di Hak Cuti..." class="w-full pl-9 pr-3 py-2 bg-white dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-amber-200 rounded-2xl text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none shadow-inner">
                         </div>
                     </div>
-                    <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-                        <thead class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
-                            <tr>
-                                <th class="p-3">Nama Pegawai</th>
-                                <th class="p-3">Kuota Cuti (AA)</th>
-                                <th class="p-3">Cuti Terpakai (AB)</th>
-                                <th class="p-3">Sisa Hak Cuti</th>
-                                <th x-show="userRole === 'admin'" class="p-3 text-center no-print">Edit Cuti Terpakai</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                            <template x-for="emp in filteredCutiPegawai" :key="emp.nip">
-                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                                    <td class="p-3">
-                                        <p class="font-bold text-slate-800 dark:text-white" x-text="emp.nama"></p>
-                                        <p class="font-mono text-[10px] text-slate-400" x-text="emp.nip"></p>
-                                    </td>
-                                    <td class="p-3 font-semibold" x-text="(emp.kuotaCuti || 12) + ' Hari'"></td>
-                                    <td class="p-3 font-bold text-amber-700 dark:text-amber-400" x-text="(emp.cutiTerpakai || 0) + ' Hari'"></td>
-                                    <td class="p-3 font-bold text-emerald-700 dark:text-emerald-400" x-text="((emp.kuotaCuti || 12) - (emp.cutiTerpakai || 0)) + ' Hari'"></td>
-                                    <td x-show="userRole === 'admin'" class="p-3 text-center no-print">
-                                        <button @click="openModalSpecific(emp, 'cuti')" class="bg-amber-500 hover:bg-amber-600 text-white w-8 h-8 rounded-xl text-xs font-semibold inline-flex items-center justify-center shadow-sm transition" title="Edit Cuti Dipakai"><i class="fa-solid fa-pen-to-square"></i></button>
-                                    </td>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
+                            <thead class="bg-gradient-to-r from-amber-100 via-orange-50 to-amber-50 dark:from-slate-800 dark:to-slate-900 dark:border-slate-700 border-b border-amber-200 text-amber-950 dark:text-amber-200 font-black uppercase text-[10px] tracking-wider">
+                                <tr>
+                                    <th class="p-4">Nama Pegawai & NIP</th>
+                                    <th class="p-4 text-center">Kuota Cuti (Kolom AA)</th>
+                                    <th class="p-4 text-center">Cuti Terpakai (Kolom AB)</th>
+                                    <th class="p-4 text-center">Sisa Hak Cuti</th>
+                                    <th x-show="userRole === 'admin'" class="p-4 text-center no-print">Aksi Edit Cuti</th>
                                 </tr>
-                            </template>
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody class="divide-y divide-amber-100/60 dark:divide-slate-800">
+                                <template x-for="emp in filteredCutiPegawai" :key="emp.nip">
+                                    <tr class="hover:bg-amber-100/50 dark:hover:bg-slate-800/60 transition">
+                                        <td class="p-4">
+                                            <div class="bg-gradient-to-r from-amber-500/20 via-orange-500/10 to-transparent dark:from-amber-500/30 dark:via-orange-500/20 border-l-4 border-amber-500 p-2.5 rounded-r-2xl shadow-xs">
+                                                <p class="font-black text-slate-900 dark:text-white text-xs" x-text="emp.nama"></p>
+                                                <p class="font-mono text-[10px] text-amber-800 dark:text-amber-300 font-bold mt-0.5" x-text="'NIP. ' + emp.nip"></p>
+                                            </div>
+                                        </td>
+                                        <td class="p-4 text-center">
+                                            <span class="bg-gradient-to-br from-blue-100 to-sky-100 dark:from-blue-950/70 dark:to-blue-900/50 text-blue-900 dark:text-blue-300 border border-blue-300 dark:border-blue-800 px-3 py-1.5 rounded-xl font-black text-xs inline-block shadow-2xs" x-text="(emp.kuotaCuti || 12) + ' Hari'"></span>
+                                        </td>
+                                        <td class="p-4 text-center">
+                                            <span class="bg-gradient-to-br from-amber-200 to-orange-200 dark:from-amber-950/80 dark:to-orange-900/60 text-amber-950 dark:text-amber-200 border border-amber-400 dark:border-amber-700 px-3 py-1.5 rounded-xl font-black text-xs inline-block shadow-2xs" x-text="(emp.cutiTerpakai || 0) + ' Hari'"></span>
+                                        </td>
+                                        <td class="p-4 text-center">
+                                            <span class="bg-gradient-to-br from-emerald-200 to-teal-200 dark:from-emerald-950/80 dark:to-teal-900/60 text-emerald-950 dark:text-emerald-200 border border-emerald-400 dark:border-emerald-700 px-3.5 py-1.5 rounded-xl font-black text-xs inline-block shadow-sm" x-text="((emp.kuotaCuti || 12) - (emp.cutiTerpakai || 0)) + ' Hari'"></span>
+                                        </td>
+                                        <td x-show="userRole === 'admin'" class="p-4 text-center no-print">
+                                            <button @click="openModalSpecific(emp, 'cuti')" class="bg-amber-600 hover:bg-amber-700 text-white w-9 h-9 rounded-2xl text-xs font-bold inline-flex items-center justify-center shadow-md shadow-amber-600/30 transition hover:scale-105" title="Edit Cuti Dipakai"><i class="fa-solid fa-pen-to-square"></i></button>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
             <!-- TAB 6: SATYALANCANA -->
             <div x-show="activeTab === 'satya'" class="space-y-4">
-                <div class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto p-4 transition-colors duration-200">
-                    <div class="flex flex-wrap justify-between items-center gap-3 mb-4 no-print">
-                        <h3 class="font-bold text-slate-800 dark:text-white text-sm"><i class="fa-solid fa-award text-purple-600 mr-2"></i>Nomor Piagam Satyalancana (Kolom AC-AE)</h3>
-                        <div class="flex items-center gap-2">
-                            <label class="text-xs font-semibold text-slate-600 dark:text-slate-400">Filter Piagam:</label>
-                            <select x-model="filterSatya" class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                <div class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-3xl border border-slate-200 shadow-lg overflow-hidden p-6 transition-colors duration-200 space-y-4">
+                    <div class="flex flex-wrap justify-between items-center gap-3 pb-4 border-b border-slate-200 dark:border-slate-800 no-print">
+                        <div>
+                            <h3 class="font-black text-slate-900 dark:text-white text-base flex items-center gap-2">
+                                <i class="fa-solid fa-award text-amber-500"></i> Nomor Piagam Satyalancana
+                            </h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Penghargaan Tanda Kesetiaan Pengabdian 10, 20, dan 30 Tahun</p>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <label class="text-xs font-extrabold text-slate-700 dark:text-slate-300">Filter Piagam:</label>
+                            <select x-model="filterSatya" class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border border-slate-200 rounded-2xl px-3.5 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-inner">
                                 <option value="semua">Semua Pegawai</option>
                                 <option value="ada">Sudah Ada Piagam</option>
                                 <option value="p10">Piagam 10 Thn</option>
@@ -606,44 +653,93 @@
                             </select>
                         </div>
                     </div>
-                    <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-                        <thead class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
-                            <tr>
-                                <th class="p-3">Nama Pegawai</th>
-                                <th class="p-3">Piagam 10 Tahun (AC)</th>
-                                <th class="p-3">Piagam 20 Tahun (AD)</th>
-                                <th class="p-3">Piagam 30 Tahun (AE)</th>
-                                <th x-show="userRole === 'admin'" class="p-3 text-center no-print">Edit No Piagam</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                            <template x-for="emp in filteredSatyaPegawai" :key="emp.nip">
-                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                                    <td class="p-3">
-                                        <p class="font-bold text-slate-800 dark:text-white" x-text="emp.nama"></p>
-                                        <p class="font-mono text-[10px] text-slate-400" x-text="emp.nip"></p>
-                                    </td>
-                                    <td class="p-3 font-semibold text-slate-700 dark:text-slate-300" x-text="emp.piagam10 || '-'"></td>
-                                    <td class="p-3 font-semibold text-slate-700 dark:text-slate-300" x-text="emp.piagam20 || '-'"></td>
-                                    <td class="p-3 font-semibold text-slate-700 dark:text-slate-300" x-text="emp.piagam30 || '-'"></td>
-                                    <td x-show="userRole === 'admin'" class="p-3 text-center no-print">
-                                        <button @click="openModalSpecific(emp, 'satya')" class="bg-purple-600 hover:bg-purple-700 text-white w-8 h-8 rounded-xl text-xs font-semibold inline-flex items-center justify-center shadow-sm transition" title="Edit No Piagam"><i class="fa-solid fa-pen-to-square"></i></button>
-                                    </td>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
+                            <thead class="bg-gradient-to-r from-amber-50 via-white to-slate-50 dark:from-slate-800 dark:to-slate-900 dark:border-slate-700 border-b border-slate-200 text-slate-800 dark:text-slate-200 font-black uppercase text-[10px] tracking-wider">
+                                <tr>
+                                    <th class="p-4">Nama Pegawai & NIP</th>
+                                    <th class="p-4 text-center">Piagam 10 Tahun (Perunggu)</th>
+                                    <th class="p-4 text-center">Piagam 20 Tahun (Perak)</th>
+                                    <th class="p-4 text-center">Piagam 30 Tahun (Emas)</th>
+                                    <th x-show="userRole === 'admin'" class="p-4 text-center no-print">Aksi</th>
                                 </tr>
-                            </template>
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                                <template x-for="emp in filteredSatyaPegawai" :key="emp.nip">
+                                    <tr class="hover:bg-amber-50/40 dark:hover:bg-slate-800/60 transition">
+                                        <td class="p-4">
+                                            <div class="bg-gradient-to-r from-amber-500/10 via-teal-500/10 to-emerald-500/10 dark:from-amber-500/20 dark:via-teal-500/20 dark:to-emerald-500/20 border-l-4 border-amber-500 p-2.5 rounded-r-2xl shadow-xs">
+                                                <p class="font-black text-slate-900 dark:text-white text-xs" x-text="emp.nama"></p>
+                                                <p class="font-mono text-[10px] text-teal-700 dark:text-teal-300 font-bold mt-0.5" x-text="'NIP. ' + emp.nip"></p>
+                                            </div>
+                                        </td>
+                                        <!-- Piagam 10 Tahun (Bronze Theme) -->
+                                        <td class="p-4 text-center">
+                                            <template x-if="hasValidPiagam(emp.piagam10)">
+                                                <div class="inline-flex flex-col items-center bg-gradient-to-br from-amber-100 via-amber-50 to-amber-200/90 dark:from-amber-950/70 dark:to-amber-900/50 border border-amber-400 dark:border-amber-600 rounded-2xl px-4 py-2.5 shadow-sm">
+                                                    <span class="text-[9px] font-black uppercase text-amber-900 dark:text-amber-300 tracking-wider flex items-center gap-1">
+                                                        <i class="fa-solid fa-medal text-amber-700 dark:text-amber-400"></i> 10 Tahun
+                                                    </span>
+                                                    <span class="font-mono font-black text-amber-950 dark:text-amber-100 text-xs mt-1" x-text="emp.piagam10"></span>
+                                                </div>
+                                            </template>
+                                            <template x-if="!hasValidPiagam(emp.piagam10)">
+                                                <span class="text-slate-300 dark:text-slate-600 italic text-xs font-semibold">-</span>
+                                            </template>
+                                        </td>
+                                        <!-- Piagam 20 Tahun (Silver Theme) -->
+                                        <td class="p-4 text-center">
+                                            <template x-if="hasValidPiagam(emp.piagam20)">
+                                                <div class="inline-flex flex-col items-center bg-gradient-to-br from-slate-200 via-slate-100 to-slate-300/90 dark:from-slate-800 dark:to-slate-700/80 border border-slate-400 dark:border-slate-500 rounded-2xl px-4 py-2.5 shadow-sm">
+                                                    <span class="text-[9px] font-black uppercase text-slate-800 dark:text-slate-200 tracking-wider flex items-center gap-1">
+                                                        <i class="fa-solid fa-medal text-slate-600 dark:text-slate-300"></i> 20 Tahun
+                                                    </span>
+                                                    <span class="font-mono font-black text-slate-950 dark:text-white text-xs mt-1" x-text="emp.piagam20"></span>
+                                                </div>
+                                            </template>
+                                            <template x-if="!hasValidPiagam(emp.piagam20)">
+                                                <span class="text-slate-300 dark:text-slate-600 italic text-xs font-semibold">-</span>
+                                            </template>
+                                        </td>
+                                        <!-- Piagam 30 Tahun (Gold Theme) -->
+                                        <td class="p-4 text-center">
+                                            <template x-if="hasValidPiagam(emp.piagam30)">
+                                                <div class="inline-flex flex-col items-center bg-gradient-to-br from-yellow-200 via-amber-100 to-yellow-300/90 dark:from-yellow-950/70 dark:to-amber-900/60 border border-yellow-500 dark:border-yellow-500 rounded-2xl px-4 py-2.5 shadow-sm">
+                                                    <span class="text-[9px] font-black uppercase text-yellow-950 dark:text-yellow-300 tracking-wider flex items-center gap-1">
+                                                        <i class="fa-solid fa-award text-yellow-700 dark:text-yellow-400"></i> 30 Tahun
+                                                    </span>
+                                                    <span class="font-mono font-black text-yellow-950 dark:text-yellow-100 text-xs mt-1" x-text="emp.piagam30"></span>
+                                                </div>
+                                            </template>
+                                            <template x-if="!hasValidPiagam(emp.piagam30)">
+                                                <span class="text-slate-300 dark:text-slate-600 italic text-xs font-semibold">-</span>
+                                            </template>
+                                        </td>
+                                        <td x-show="userRole === 'admin'" class="p-4 text-center no-print">
+                                            <button @click="openModalSpecific(emp, 'satya')" class="bg-amber-600 hover:bg-amber-700 text-white w-9 h-9 rounded-2xl text-xs font-bold inline-flex items-center justify-center shadow-md shadow-amber-600/30 transition hover:scale-105" title="Edit No Piagam"><i class="fa-solid fa-pen-to-square"></i></button>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
             <!-- TAB 7: KP & PAK -->
             <div x-show="activeTab === 'kppak'" class="space-y-4">
-                <div class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto p-4 transition-colors duration-200">
-                    <div class="flex flex-wrap justify-between items-center gap-3 mb-4 no-print">
-                        <h3 class="font-bold text-slate-800 dark:text-white text-sm"><i class="fa-solid fa-arrow-trend-up text-emerald-600 mr-2"></i>Penjagaan Angka Kredit (PAK) & Kenaikan Pangkat/Jabatan (Kolom AF-AJ)</h3>
-                        <div class="flex items-center gap-2">
-                            <label class="text-xs font-semibold text-slate-600 dark:text-slate-400">Filter Status PAK:</label>
-                            <select x-model="filterPak" class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <div class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-3xl border border-slate-200 shadow-lg overflow-x-auto p-6 transition-colors duration-200">
+                    <div class="flex flex-wrap justify-between items-center gap-3 mb-6 pb-4 border-b border-slate-200 dark:border-slate-800 no-print">
+                        <div>
+                            <h3 class="font-black text-slate-900 dark:text-white text-base flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-trend-up text-emerald-600"></i> Penjagaan Angka Kredit (PAK) & Kenaikan Pangkat/Jabatan
+                            </h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pemantauan target PAK, formasi jabatan, dan kesiapan usul kenaikan pangkat</p>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <label class="text-xs font-extrabold text-slate-700 dark:text-slate-300">Filter Status PAK:</label>
+                            <select x-model="filterPak" class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border border-slate-200 rounded-2xl px-3.5 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-inner">
                                 <option value="semua">Semua Status PAK</option>
                                 <option value="siap_kp">Siap Usul KP (AF &gt;= AG)</option>
                                 <option value="siap_jab">Siap Naik Jabatan (AH &gt;= AI &amp; Formasi Tersedia)</option>
@@ -653,56 +749,62 @@
                         </div>
                     </div>
                     <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-                        <thead class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
+                        <thead class="bg-gradient-to-r from-emerald-50 via-white to-slate-50 dark:from-slate-800 dark:to-slate-900 dark:border-slate-700 border-b border-slate-200 text-slate-800 dark:text-slate-200 font-black uppercase text-[10px] tracking-wider">
                             <tr>
-                                <th class="p-3">Nama Pegawai & Pangkat/Jabatan</th>
-                                <th class="p-3">PAK Pangkat (AF) / Target (AG)</th>
-                                <th class="p-3">PAK Jabatan (AH) / Target (AI)</th>
-                                <th class="p-3">Formasi Jabatan (AJ)</th>
-                                <th class="p-3">Status Penjagaan KP & Jabatan</th>
-                                <th x-show="userRole === 'admin'" class="p-3 text-center no-print">Edit PAK</th>
+                                <th class="p-4">Nama & Pangkat/Jabatan</th>
+                                <th class="p-4">PAK Pangkat & Target</th>
+                                <th class="p-4">PAK Jabatan & Target</th>
+                                <th class="p-4">Formasi Jabatan</th>
+                                <th class="p-4">Status Penjagaan KP & Jabatan</th>
+                                <th x-show="userRole === 'admin'" class="p-4 text-center no-print">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                             <template x-for="emp in filteredPakPegawai" :key="emp.nip">
-                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                                    <td class="p-3">
-                                        <p class="font-bold text-slate-800 dark:text-white" x-text="emp.nama"></p>
-                                        <p class="text-[10px] text-slate-500 dark:text-slate-400" x-text="(emp.pangkat || '-') + ' | ' + (emp.jabatan || '-')"></p>
+                                <tr class="hover:bg-emerald-50/40 dark:hover:bg-slate-800/60 transition">
+                                    <td class="p-4">
+                                        <div class="bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-500/20 dark:via-teal-500/10 border-l-4 border-emerald-600 p-2.5 rounded-r-2xl shadow-xs">
+                                            <p class="font-black text-slate-900 dark:text-white text-xs" x-text="emp.nama"></p>
+                                            <p class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold mt-0.5" x-text="(emp.pangkat || '-') + ' | ' + (emp.jabatan || '-')"></p>
+                                        </div>
                                     </td>
-                                    <td class="p-3">
-                                        <p class="font-bold text-emerald-700 dark:text-emerald-400" x-text="'Dimiliki: ' + (emp.pakPangkat || '0')"></p>
-                                        <p class="text-[10px] text-slate-500 dark:text-slate-400" x-text="'Target KP: ' + (emp.targetPakPangkat || '0')"></p>
-                                        <p class="text-[10px] font-semibold" :class="getPakDiff(emp.pakPangkat, emp.targetPakPangkat) >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'"
-                                           x-text="getPakDiff(emp.pakPangkat, emp.targetPakPangkat) >= 0 ? '✓ Target KP Terpenuhi' : ('Kurang: ' + Math.abs(getPakDiff(emp.pakPangkat, emp.targetPakPangkat)).toFixed(3))"></p>
+                                    <td class="p-4">
+                                        <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 shadow-2xs space-y-1">
+                                            <p class="font-bold text-emerald-800 dark:text-emerald-300" x-text="'Dimiliki: ' + (emp.pakPangkat || '0')"></p>
+                                            <p class="text-[10px] text-slate-500 dark:text-slate-400" x-text="'Target KP: ' + (emp.targetPakPangkat || '0')"></p>
+                                            <p class="text-[10px] font-black" :class="getPakDiff(emp.pakPangkat, emp.targetPakPangkat) >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'"
+                                               x-text="getPakDiff(emp.pakPangkat, emp.targetPakPangkat) >= 0 ? '✓ Target KP Terpenuhi' : ('Kurang: ' + Math.abs(getPakDiff(emp.pakPangkat, emp.targetPakPangkat)).toFixed(3))"></p>
+                                        </div>
                                     </td>
-                                    <td class="p-3">
-                                        <p class="font-bold text-blue-700 dark:text-blue-400" x-text="'Dimiliki: ' + (emp.pakJabatan || '0')"></p>
-                                        <p class="text-[10px] text-slate-500 dark:text-slate-400" x-text="'Target Jab: ' + (emp.targetPakJabatan || '0')"></p>
-                                        <p class="text-[10px] font-semibold" :class="getPakDiff(emp.pakJabatan, emp.targetPakJabatan) >= 0 ? 'text-blue-600 dark:text-blue-400' : 'text-amber-600 dark:text-amber-400'"
-                                           x-text="getPakDiff(emp.pakJabatan, emp.targetPakJabatan) >= 0 ? '✓ Target Jab Terpenuhi' : ('Kurang: ' + Math.abs(getPakDiff(emp.pakJabatan, emp.targetPakJabatan)).toFixed(3))"></p>
+                                    <td class="p-4">
+                                        <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 shadow-2xs space-y-1">
+                                            <p class="font-bold text-blue-800 dark:text-blue-300" x-text="'Dimiliki: ' + (emp.pakJabatan || '0')"></p>
+                                            <p class="text-[10px] text-slate-500 dark:text-slate-400" x-text="'Target Jab: ' + (emp.targetPakJabatan || '0')"></p>
+                                            <p class="text-[10px] font-black" :class="getPakDiff(emp.pakJabatan, emp.targetPakJabatan) >= 0 ? 'text-blue-700 dark:text-blue-400' : 'text-amber-700 dark:text-amber-400'"
+                                               x-text="getPakDiff(emp.pakJabatan, emp.targetPakJabatan) >= 0 ? '✓ Target Jab Terpenuhi' : ('Kurang: ' + Math.abs(getPakDiff(emp.pakJabatan, emp.targetPakJabatan)).toFixed(3))"></p>
+                                        </div>
                                     </td>
-                                    <td class="p-3">
-                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold"
-                                              :class="(emp.formasiJabatan || 'Tersedia').toLowerCase() === 'tersedia' ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300' : 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300'"
+                                    <td class="p-4">
+                                        <span class="px-3 py-1.5 rounded-xl text-[10px] font-black shadow-xs inline-block"
+                                              :class="(emp.formasiJabatan || 'Tersedia').toLowerCase() === 'tersedia' ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800' : 'bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800'"
                                               x-text="emp.formasiJabatan || 'Tersedia'"></span>
                                     </td>
-                                    <td class="p-3 space-y-1">
+                                    <td class="p-4 space-y-1.5">
                                         <div>
-                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold inline-block" 
-                                                  :class="isSiapKp(emp) ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'"
-                                                  x-text="isSiapKp(emp) ? 'Siap Usul KP' : 'KP: Berproses'">
+                                            <span class="px-3 py-1 rounded-xl text-[10px] font-black inline-block shadow-2xs" 
+                                                  :class="isSiapKp(emp) ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-900 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700'"
+                                                  x-text="isSiapKp(emp) ? '✓ Siap Usul KP' : '• KP Berproses'">
                                             </span>
                                         </div>
                                         <div>
-                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold inline-block" 
-                                                  :class="isSiapJab(emp) ? 'bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-900' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'"
-                                                  x-text="isSiapJab(emp) ? 'Siap Naik Jabatan' : 'Jabatan: Berproses'">
+                                            <span class="px-3 py-1 rounded-xl text-[10px] font-black inline-block shadow-2xs" 
+                                                  :class="isSiapJab(emp) ? 'bg-blue-100 dark:bg-blue-950/70 text-blue-900 dark:text-blue-300 border border-blue-300 dark:border-blue-800' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700'"
+                                                  x-text="isSiapJab(emp) ? '✓ Siap Naik Jabatan' : '• Jabatan Berproses'">
                                             </span>
                                         </div>
                                     </td>
-                                    <td x-show="userRole === 'admin'" class="p-3 text-center no-print">
-                                        <button @click="openModalSpecific(emp, 'kppak')" class="bg-emerald-600 hover:bg-emerald-700 text-white w-8 h-8 rounded-xl text-xs font-semibold inline-flex items-center justify-center shadow-sm transition" title="Edit PAK"><i class="fa-solid fa-pen-to-square"></i></button>
+                                    <td x-show="userRole === 'admin'" class="p-4 text-center no-print">
+                                        <button @click="openModalSpecific(emp, 'kppak')" class="bg-emerald-600 hover:bg-emerald-700 text-white w-9 h-9 rounded-2xl text-xs font-bold inline-flex items-center justify-center shadow-md shadow-emerald-600/30 transition hover:scale-105" title="Edit PAK"><i class="fa-solid fa-pen-to-square"></i></button>
                                     </td>
                                 </tr>
                             </template>
@@ -711,17 +813,19 @@
                 </div>
             </div>
 
-            <!-- TAB 8: PELATIHAN PEGAWAI (1 TAMPILAN PER PEGAWAI DENGAN DAFTAR BANYAK PELATIHAN) -->
+            <!-- TAB 8: PELATIHAN PEGAWAI -->
             <div x-show="activeTab === 'pelatihan'" class="space-y-4">
-                <div class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto p-4 transition-colors duration-200">
-                    <div class="flex flex-wrap justify-between items-center gap-3 mb-4 no-print">
+                <div class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-3xl border border-slate-200 shadow-lg overflow-x-auto p-6 transition-colors duration-200">
+                    <div class="flex flex-wrap justify-between items-center gap-3 mb-6 pb-4 border-b border-slate-200 dark:border-slate-800 no-print">
                         <div>
-                            <h3 class="font-bold text-slate-800 dark:text-white text-sm"><i class="fa-solid fa-graduation-cap text-indigo-600 mr-2"></i>Pemetaan Pelatihan Pegawai (Kolom AL)</h3>
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Setiap pegawai ditampilkan dalam satu baris ringkas beserta seluruh riwayat pelatihannya</p>
+                            <h3 class="font-black text-slate-900 dark:text-white text-base flex items-center gap-2">
+                                <i class="fa-solid fa-graduation-cap text-indigo-600"></i> Pemetaan Pelatihan Pegawai
+                            </h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Riwayat pelatihan, workshop, seminar, serta akumulasi JPL & SKP</p>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <label class="text-xs font-semibold text-slate-600 dark:text-slate-400">Filter Pelatihan:</label>
-                            <select x-model="filterPelatihan" class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <div class="flex items-center gap-2.5">
+                            <label class="text-xs font-extrabold text-slate-700 dark:text-slate-300">Filter Pelatihan:</label>
+                            <select x-model="filterPelatihan" class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border border-slate-200 rounded-2xl px-3.5 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-inner">
                                 <option value="semua">Semua Pegawai</option>
                                 <option value="ada">Pernah Ikut Pelatihan</option>
                                 <option value="belum">Belum Ada Pelatihan (-)</option>
@@ -732,67 +836,69 @@
                         </div>
                     </div>
                     <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-                        <thead class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
+                        <thead class="bg-gradient-to-r from-indigo-50 via-white to-slate-50 dark:from-slate-800 dark:to-slate-900 dark:border-slate-700 border-b border-slate-200 text-slate-800 dark:text-slate-200 font-black uppercase text-[10px] tracking-wider">
                             <tr>
-                                <th class="p-3 w-64">Nama Pegawai & Profesi</th>
-                                <th class="p-3">Daftar Riwayat Pelatihan (Nama, Penyelenggara, Tanggal, JPL & SKP)</th>
-                                <th class="p-3 text-center w-36">Total Akumulasi</th>
-                                <th x-show="userRole === 'admin'" class="p-3 text-center w-28 no-print">Aksi</th>
+                                <th class="p-4 w-64">Nama Pegawai & Profesi</th>
+                                <th class="p-4">Daftar Riwayat Pelatihan (Nama, Penyelenggara, Tanggal, JPL & SKP)</th>
+                                <th class="p-4 text-center w-36">Total Akumulasi</th>
+                                <th x-show="userRole === 'admin'" class="p-4 text-center w-28 no-print">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                             <template x-for="(emp, eIdx) in filteredPelatihanPegawai" :key="emp.nip + '_' + eIdx">
-                                <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition">
-                                    <td class="p-3 align-top">
-                                        <p class="font-bold text-slate-800 dark:text-white" x-text="emp.nama"></p>
-                                        <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5" x-text="emp.profesi"></p>
-                                        <p class="font-mono text-[10px] text-slate-400 mt-0.5" x-text="'NIP. ' + emp.nip"></p>
+                                <tr class="hover:bg-indigo-50/40 dark:hover:bg-slate-800/60 transition">
+                                    <td class="p-4 align-top">
+                                        <div class="bg-gradient-to-r from-indigo-500/10 via-purple-500/5 to-transparent dark:from-indigo-500/20 dark:via-purple-500/10 border-l-4 border-indigo-600 p-2.5 rounded-r-2xl shadow-xs">
+                                            <p class="font-black text-slate-900 dark:text-white text-xs" x-text="emp.nama"></p>
+                                            <p class="text-[10px] text-indigo-700 dark:text-indigo-300 font-bold mt-0.5" x-text="emp.profesi"></p>
+                                            <p class="font-mono text-[10px] text-slate-400 mt-0.5" x-text="'NIP. ' + emp.nip"></p>
+                                        </div>
                                     </td>
-                                    <td class="p-3 align-top">
+                                    <td class="p-4 align-top">
                                         <template x-if="getValidPelatihan(emp).length === 0">
-                                            <span class="text-slate-400 italic text-[11px]">Belum ada riwayat pelatihan tercatat (-)</span>
+                                            <span class="text-slate-400 italic text-xs font-semibold">Belum ada riwayat pelatihan tercatat (-)</span>
                                         </template>
                                         <template x-if="getValidPelatihan(emp).length > 0">
-                                            <div class="space-y-2">
+                                            <div class="space-y-2.5">
                                                 <template x-for="(item, tIdx) in getValidPelatihan(emp)" :key="tIdx">
-                                                    <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:border-indigo-300 transition">
-                                                        <div class="space-y-0.5">
-                                                            <div class="flex items-start gap-2">
-                                                                <span class="bg-indigo-600 text-white text-[10px] font-bold w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5" x-text="tIdx + 1"></span>
+                                                    <div class="bg-gradient-to-br from-slate-50 via-white to-indigo-50/30 dark:from-slate-800 dark:to-indigo-950/40 border border-slate-200 dark:border-slate-700 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-2xs hover:border-indigo-400 transition">
+                                                        <div class="space-y-1">
+                                                            <div class="flex items-start gap-2.5">
+                                                                <span class="bg-gradient-to-br from-indigo-600 to-purple-700 text-white text-[10px] font-black w-6 h-6 rounded-xl flex items-center justify-center shrink-0 shadow-sm mt-0.5" x-text="tIdx + 1"></span>
                                                                 <div>
-                                                                    <p class="font-bold text-slate-800 dark:text-white text-xs leading-snug" x-text="item.nama"></p>
-                                                                    <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
-                                                                        <span><i class="fa-solid fa-building text-slate-400 mr-1"></i><span x-text="item.penyelenggara || '-'"></span></span>
-                                                                        <span><i class="fa-regular fa-calendar text-slate-400 mr-1"></i><span x-text="formatDateDisplay(item.tglMulai)"></span> s.d. <span x-text="formatDateDisplay(item.tglSelesai)"></span></span>
+                                                                    <p class="font-black text-slate-900 dark:text-white text-xs leading-snug" x-text="item.nama"></p>
+                                                                    <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[10px] text-slate-500 dark:text-slate-400 font-semibold mt-1">
+                                                                        <span><i class="fa-solid fa-building text-indigo-500 mr-1"></i><span x-text="item.penyelenggara || '-'"></span></span>
+                                                                        <span><i class="fa-regular fa-calendar text-indigo-500 mr-1"></i><span x-text="formatDateDisplay(item.tglMulai)"></span> s.d. <span x-text="formatDateDisplay(item.tglSelesai)"></span></span>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <div class="flex items-center gap-1.5 pl-7 sm:pl-0 shrink-0">
-                                                            <span x-show="item.jpl && item.jpl !== '-'" class="bg-indigo-50 dark:bg-indigo-950/60 dark:border-indigo-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200 px-2 py-0.5 rounded-lg font-bold text-[10px] whitespace-nowrap" x-text="item.jpl + ' JPL'"></span>
-                                                            <span x-show="item.skp && item.skp !== '-'" class="bg-emerald-50 dark:bg-emerald-950/60 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300 border border-emerald-200 px-2 py-0.5 rounded-lg font-bold text-[10px] whitespace-nowrap" x-text="item.skp + ' SKP'"></span>
+                                                        <div class="flex items-center gap-1.5 pl-8 sm:pl-0 shrink-0">
+                                                            <span x-show="item.jpl && item.jpl !== '-'" class="bg-indigo-100 dark:bg-indigo-950/70 text-indigo-900 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-800 px-2.5 py-1 rounded-xl font-black text-[10px] shadow-2xs" x-text="item.jpl + ' JPL'"></span>
+                                                            <span x-show="item.skp && item.skp !== '-'" class="bg-emerald-100 dark:bg-emerald-950/70 text-emerald-900 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 px-2.5 py-1 rounded-xl font-black text-[10px] shadow-2xs" x-text="item.skp + ' SKP'"></span>
                                                         </div>
                                                     </div>
                                                 </template>
                                             </div>
                                         </template>
                                     </td>
-                                    <td class="p-3 align-top text-center">
+                                    <td class="p-4 align-top text-center">
                                         <template x-if="getValidPelatihan(emp).length === 0">
-                                            <span class="text-slate-400">-</span>
+                                            <span class="text-slate-400 text-xs font-semibold">-</span>
                                         </template>
                                         <template x-if="getValidPelatihan(emp).length > 0">
-                                            <div class="bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 rounded-xl p-2 space-y-1">
-                                                <p class="text-[10px] font-bold text-slate-600 dark:text-slate-300" x-text="getValidPelatihan(emp).length + ' Pelatihan'"></p>
-                                                <div class="flex flex-col gap-1">
-                                                    <span class="bg-indigo-600 text-white px-2 py-0.5 rounded-md font-bold text-[10px]" x-text="getTotalJpl(emp) + ' JPL'"></span>
-                                                    <span class="bg-emerald-600 text-white px-2 py-0.5 rounded-md font-bold text-[10px]" x-text="getTotalSkp(emp) + ' SKP'"></span>
+                                            <div class="bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-indigo-950/50 dark:to-slate-900 border border-indigo-200 dark:border-indigo-900/80 rounded-2xl p-3 space-y-2 shadow-sm">
+                                                <p class="text-[10px] font-black text-indigo-900 dark:text-indigo-300 uppercase tracking-wider" x-text="getValidPelatihan(emp).length + ' Kegiatan'"></p>
+                                                <div class="flex flex-col gap-1.5">
+                                                    <span class="bg-indigo-600 text-white px-2.5 py-1 rounded-xl font-black text-[10px] shadow-2xs" x-text="getTotalJpl(emp) + ' JPL'"></span>
+                                                    <span class="bg-emerald-600 text-white px-2.5 py-1 rounded-xl font-black text-[10px] shadow-2xs" x-text="getTotalSkp(emp) + ' SKP'"></span>
                                                 </div>
                                             </div>
                                         </template>
                                     </td>
-                                    <td x-show="userRole === 'admin'" class="p-3 text-center align-top no-print">
-                                        <button @click="openModalSpecific(emp, 'pelatihan')" class="bg-indigo-600 hover:bg-indigo-700 text-white w-8 h-8 rounded-xl text-xs font-semibold shadow-sm inline-flex items-center justify-center transition" title="Kelola Pelatihan">
+                                    <td x-show="userRole === 'admin'" class="p-4 text-center align-top no-print">
+                                        <button @click="openModalSpecific(emp, 'pelatihan')" class="bg-indigo-600 hover:bg-indigo-700 text-white w-9 h-9 rounded-2xl text-xs font-bold shadow-md shadow-indigo-600/30 inline-flex items-center justify-center transition hover:scale-105" title="Kelola Pelatihan">
                                             <i class="fa-solid fa-pen-to-square"></i>
                                         </button>
                                     </td>
@@ -803,62 +909,7 @@
                 </div>
             </div>
 
-            <!-- TAB 9: ARSIP GOOGLE DRIVE -->
-            <div x-show="activeTab === 'drive'" class="space-y-4">
-                <div class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-2xl border border-slate-200 shadow-sm p-6 transition-colors duration-200">
-                    <div class="flex flex-wrap justify-between items-center gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
-                        <div>
-                            <h3 class="font-bold text-slate-800 dark:text-white text-sm flex items-center gap-2">
-                                <i class="fa-brands fa-google-drive text-blue-600"></i> Akses Folder Arsip Kepegawaian (Google Drive)
-                            </h3>
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Klik tombol masing-masing dokumen untuk membuka folder arsip Google Drive terkait</p>
-                        </div>
-                        <button x-show="userRole === 'admin'" @click="tempDriveLinks = { ...driveLinks }; openDriveSettingsModal = true" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm flex items-center gap-1.5">
-                            <i class="fa-solid fa-gear"></i> Atur Link Folder Drive
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-6">
-                        <!-- Tombol 1: SK CPNS -->
-                        <div class="bg-gradient-to-br from-indigo-50 via-blue-50 to-indigo-100/50 dark:from-slate-800 dark:to-indigo-950/40 p-5 rounded-2xl border border-indigo-200 dark:border-indigo-900/60 shadow-sm flex flex-col justify-between hover:shadow-md transition">
-                            <div class="space-y-3">
-                                <div class="flex justify-between items-center">
-                                    <span class="w-10 h-10 bg-indigo-600 text-white rounded-xl flex items-center justify-center shadow-sm"><i class="fa-solid fa-file-contract text-sm"></i></span>
-                                    <span class="bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-[10px] font-bold px-2.5 py-1 rounded-full">SK 01</span>
-                                </div>
-                                <div>
-                                    <h4 class="font-black text-slate-800 dark:text-white text-sm">SK CPNS</h4>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Arsip digital Surat Keputusan pengangkatan Calon Pegawai Negeri Sipil.</p>
-                                </div>
-                            </div>
-                            <div class="pt-4 mt-4 border-t border-indigo-200/60 dark:border-indigo-900/50">
-                                <a :href="driveLinks.skCpns" target="_blank" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-2">
-                                    <i class="fa-brands fa-google-drive"></i> <span>Buka SK CPNS</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- Tombol 2: SK PNS -->
-                        <div class="bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-100/50 dark:from-slate-800 dark:to-emerald-950/40 p-5 rounded-2xl border border-emerald-200 dark:border-emerald-900/60 shadow-sm flex flex-col justify-between hover:shadow-md transition">
-                            <div class="space-y-3">
-                                <div class="flex justify-between items-center">
-                                    <span class="w-10 h-10 bg-emerald-600 text-white rounded-xl flex items-center justify-center shadow-sm"><i class="fa-solid fa-user-shield text-sm"></i></span>
-                                    <span class="bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold px-2.5 py-1 rounded-full">SK 02</span>
-                                </div>
-                                <div>
-                                    <h4 class="font-black text-slate-800 dark:text-white text-sm">SK PNS</h4>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Arsip digital Surat Keputusan pengangkatan Pegawai Negeri Sipil (100%).</p>
-                                </div>
-                            </div>
-                            <div class="pt-4 mt-4 border-t border-emerald-200/60 dark:border-emerald-900/50">
-                                <a :href="driveLinks.skPns" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-2">
-                                    <i class="fa-brands fa-google-drive"></i> <span>Buka SK PNS</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- Tombol 3: SK Pangkat Terakhir -->
-                        <div class="bg-gradient-to-br from-amber-50 via-yellow-50 to-amber-100/50 dark:from-slate-800 dark:to-amber-950/40 p-5 rounded-2xl border border-amber-200 dark:border-amber-900/60 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+            <!-- TAB 9: ARSIR GOOGLE DRIVE (KHUSUS ADMIN) -->
                             <div class="space-y-3">
                                 <div class="flex justify-between items-center">
                                     <span class="w-10 h-10 bg-amber-600 text-white rounded-xl flex items-center justify-center shadow-sm"><i class="fa-solid fa-layer-group text-sm"></i></span>
@@ -951,6 +1002,44 @@
                                 </a>
                             </div>
                         </div>
+
+                        <!-- Tombol 8: Ijasah -->
+                        <div class="bg-gradient-to-br from-cyan-50 via-sky-50 to-cyan-100/50 dark:from-slate-800 dark:to-cyan-950/40 p-5 rounded-2xl border border-cyan-200 dark:border-cyan-900/60 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="w-10 h-10 bg-cyan-600 text-white rounded-xl flex items-center justify-center shadow-sm"><i class="fa-solid fa-user-graduate text-sm"></i></span>
+                                    <span class="bg-cyan-100 dark:bg-cyan-900/60 text-cyan-700 dark:text-cyan-300 text-[10px] font-bold px-2.5 py-1 rounded-full">Pendidikan</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-black text-slate-800 dark:text-white text-sm">Ijasah</h4>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Arsip digital ijazah pendidikan terakhir & transkrip nilai pegawai.</p>
+                                </div>
+                            </div>
+                            <div class="pt-4 mt-4 border-t border-cyan-200/60 dark:border-cyan-900/50">
+                                <a :href="driveLinks.ijasah" target="_blank" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-google-drive"></i> <span>Buka Ijasah</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Tombol 9: Dok Lain -->
+                        <div class="bg-gradient-to-br from-slate-100 via-gray-50 to-slate-200/50 dark:from-slate-800 dark:to-slate-900/80 p-5 rounded-2xl border border-slate-300 dark:border-slate-700 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="w-10 h-10 bg-slate-700 text-white rounded-xl flex items-center justify-center shadow-sm"><i class="fa-solid fa-folder-open text-sm"></i></span>
+                                    <span class="bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 text-[10px] font-bold px-2.5 py-1 rounded-full">Lainnya</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-black text-slate-800 dark:text-white text-sm">Dok Lain</h4>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Arsip dokumen pendukung kepegawaian lainnya (SIP, STR, KTP, NPWP, dll).</p>
+                                </div>
+                            </div>
+                            <div class="pt-4 mt-4 border-t border-slate-300/60 dark:border-slate-700">
+                                <a :href="driveLinks.dokLain" target="_blank" class="w-full bg-slate-700 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-google-drive"></i> <span>Buka Dok Lain</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1002,791 +1091,13 @@
                             <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">7. URL Folder Sertifikat Pelatihan</label>
                             <input type="url" x-model="tempDriveLinks.pelatihan" placeholder="https://drive.google.com/drive/folders/..." class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 text-xs font-mono">
                         </div>
-
-                        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-                            <button type="button" @click="openDriveSettingsModal = false" class="bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold px-4 py-2 rounded-xl transition">Batal</button>
-                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-5 py-2 rounded-xl transition shadow-sm flex items-center gap-1.5">
-                                <i class="fa-solid fa-floppy-disk"></i> Simpan Link Drive
-                            </button>
+                        <div>
+                            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">8. URL Folder Ijasah</label>
+                            <input type="url" x-model="tempDriveLinks.ijasah" placeholder="https://drive.google.com/drive/folders/..." class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 text-xs font-mono">
                         </div>
-                    </form>
-                </div>
-            </div>
-
-            <!-- MODAL SINKRONISASI SPREADSHEET -->
-            <div x-show="openSyncModal" x-cloak class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-                <div @click.away="openSyncModal = false" class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-2xl shadow-xl max-w-sm w-full overflow-hidden border border-slate-200 transition-colors duration-200">
-                    <div class="bg-blue-700 text-white px-4 py-3 flex justify-between items-center">
-                        <div class="flex items-center gap-2.5">
-                            <div class="bg-blue-800 p-2 rounded-xl text-white shadow-sm">
-                                <i class="fa-solid fa-link text-sm"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-xs">Live Spreadsheet Sync</h3>
-                                <p class="text-[10px] text-blue-100">Koneksi & Sinkronisasi Real-time</p>
-                            </div>
-                        </div>
-                        <button @click="openSyncModal = false" class="text-blue-200 hover:text-white p-1 transition"><i class="fa-solid fa-xmark text-sm"></i></button>
-                    </div>
-
-                    <div class="p-4 space-y-3 text-[11px]">
-                        <div class="p-3 rounded-xl border flex items-center gap-2.5" :class="syncStatus === 'connected' ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-900 text-emerald-800 dark:text-emerald-300' : 'bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300'">
-                            <i class="fa-solid text-base" :class="syncStatus === 'connected' ? 'fa-circle-check text-emerald-600' : 'fa-triangle-exclamation text-amber-600'"></i>
-                            <div>
-                                <p class="font-bold text-[11px]" x-text="syncStatus === 'connected' ? 'Koneksi Spreadsheet Aktif' : 'Belum Terhubung / Mode Lokal'"></p>
-                                <p class="text-[10px] opacity-80" x-text="lastSyncTime ? ('Update: ' + lastSyncTime) : 'URL tersimpan permanen.'"></p>
-                            </div>
-                        </div>
-
-                        <div class="bg-blue-50 dark:bg-blue-950/40 dark:border-blue-900/60 p-3 rounded-xl border border-blue-100 space-y-1.5">
-                            <h4 class="font-bold text-blue-900 dark:text-blue-300 text-[11px] flex items-center gap-1">
-                                <i class="fa-solid fa-cloud-arrow-down"></i> 1. Link Publikasi CSV Google Sheets
-                            </h4>
-                            <input type="text" x-model="syncUrl" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" class="w-full bg-white dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-lg p-2 text-[11px] font-mono">
-                            <button type="button" @click="saveAndSyncSpreadsheet()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded-lg transition shadow-sm flex items-center justify-center gap-1">
-                                <i class="fa-solid fa-floppy-disk"></i> Simpan & Tarik Data
-                            </button>
-                        </div>
-
-                        <div class="bg-emerald-50 dark:bg-emerald-950/40 dark:border-emerald-900/60 p-3 rounded-xl border border-emerald-100 space-y-1.5">
-                            <h4 class="font-bold text-emerald-900 dark:text-emerald-300 text-[11px] flex items-center gap-1">
-                                <i class="fa-solid fa-paper-plane"></i> 2. URL Apps Script Web App (Tambah & Edit)
-                            </h4>
-                            <input type="text" x-model="appsScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-white dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-lg p-2 text-[11px] font-mono">
-                            <button type="button" @click="saveAppsScriptUrl()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-lg transition shadow-sm flex items-center justify-center gap-1">
-                                <i class="fa-solid fa-floppy-disk"></i> Simpan Apps Script
-                            </button>
-                        </div>
-
-                        <div class="bg-slate-50 dark:bg-slate-800 dark:border-slate-700 p-3 rounded-xl border border-slate-200 flex justify-between items-center">
-                            <div>
-                                <p class="font-bold text-slate-700 dark:text-slate-200 text-[11px]">Auto Sync</p>
-                                <p class="text-[10px] text-slate-500 dark:text-slate-400">Tarik data berkala</p>
-                            </div>
-                            <select x-model="autoSyncInterval" @change="updateAutoSyncTimer()" class="bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-slate-200 border border-slate-200 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-700 focus:outline-none">
-                                <option value="0">Manual</option>
-                                <option value="1">1 Menit</option>
-                                <option value="5">5 Menit</option>
-                                <option value="10">10 Menit</option>
-                            </select>
-                        </div>
-
-                        <template x-if="syncMsg">
-                            <p class="text-center font-bold text-[10px]" :class="syncError ? 'text-red-500' : 'text-emerald-600 dark:text-emerald-400'" x-text="syncMsg"></p>
-                        </template>
-
-                        <div class="flex justify-end pt-1">
-                            <button type="button" @click="openSyncModal = false" class="bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[11px] font-semibold px-3 py-1.5 rounded-lg hover:bg-slate-300 transition">Tutup</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- MODAL DETAIL PEGAWAI -->
-            <div x-show="openDetailModal" x-cloak class="fixed inset-0 bg-slate-950/75 backdrop-blur-md flex items-center justify-center z-50 p-3 sm:p-4">
-                <div @click.away="openDetailModal = false" class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-3xl shadow-2xl max-w-4xl w-full overflow-hidden border border-slate-200 transition-colors duration-200 transform animate-in fade-in zoom-in-95 duration-200">
-                    <!-- Header Modal yang Dipercantik -->
-                    <div class="bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-800 text-white p-6 sm:p-7 flex justify-between items-center relative overflow-hidden shadow-lg">
-                        <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none"></div>
-                        <div class="absolute left-1/4 -top-12 w-32 h-32 bg-yellow-300/20 rounded-full blur-2xl pointer-events-none"></div>
-                        <div class="flex items-center gap-4 relative z-10">
-                            <div class="w-16 h-16 bg-white/15 backdrop-blur-xl rounded-2xl flex items-center justify-center text-white text-3xl shadow-inner border border-white/30 shrink-0">
-                                <i class="fa-solid fa-id-badge text-emerald-200 drop-shadow"></i>
-                            </div>
-                            <div>
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <h3 class="font-black text-lg sm:text-xl tracking-wide text-white drop-shadow-sm" x-text="selectedEmp ? selectedEmp.nama : 'Detail Pegawai'"></h3>
-                                    <span class="bg-emerald-900/60 backdrop-blur-md text-emerald-200 text-[10px] font-extrabold px-3 py-1 rounded-full border border-emerald-500/40 shadow-sm uppercase tracking-wider" x-text="selectedEmp ? selectedEmp.status : '-'"></span>
-                                </div>
-                                <p class="text-xs text-emerald-100 font-medium mt-1 flex items-center gap-2 flex-wrap">
-                                    <span class="bg-white/10 px-2 py-0.5 rounded-lg border border-white/10 font-mono" x-text="selectedEmp ? ('NIP. ' + selectedEmp.nip) : ''"></span>
-                                    <span>•</span>
-                                    <span class="text-emerald-200 font-semibold" x-text="selectedEmp ? selectedEmp.profesi : ''"></span>
-                                </p>
-                            </div>
-                        </div>
-                        <button @click="openDetailModal = false" class="w-10 h-10 rounded-2xl bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition border border-white/25 shadow-md relative z-10 shrink-0"><i class="fa-solid fa-xmark text-lg"></i></button>
-                    </div>
-
-                    <!-- Isi Rincian Detail yang Serupa & Serasi dengan Kartu Status Kepegawaian -->
-                    <div x-show="selectedEmp" class="p-5 sm:p-6 space-y-6 text-xs max-h-[75vh] overflow-y-auto bg-slate-50/60 dark:bg-slate-950/40">
-                        
-                        <!-- Bagian 1: Identitas Pribadi, Dokumen, & Status Kepegawaian -->
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <!-- Kartu Identitas Pribadi -->
-                            <div class="bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-100/50 dark:from-emerald-950/50 dark:to-teal-950/40 dark:border-emerald-800/60 p-4 rounded-2xl border border-emerald-200 shadow-sm space-y-3 hover:shadow-md transition">
-                                <p class="text-teal-900 dark:text-teal-300 text-[10px] font-black uppercase tracking-wider pb-2 border-b border-emerald-200/70 dark:border-emerald-800/60 flex items-center gap-2">
-                                    <span class="w-6 h-6 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm"><i class="fa-solid fa-user-circle"></i></span> Identitas Pribadi
-                                </p>
-                                <div class="space-y-2.5 pt-0.5">
-                                    <div class="bg-white/90 dark:bg-slate-900/80 px-3 py-2 rounded-xl border border-emerald-100 dark:border-emerald-800/50 flex justify-between items-center shadow-xs">
-                                        <span class="font-semibold text-slate-500 dark:text-slate-400">TTL</span> 
-                                        <span class="font-bold text-slate-800 dark:text-white text-right" x-text="selectedEmp ? (selectedEmp.ttl || '-') : '-'"></span>
-                                    </div>
-                                    <div class="bg-white/90 dark:bg-slate-900/80 px-3 py-2 rounded-xl border border-emerald-100 dark:border-emerald-800/50 flex justify-between items-center shadow-xs">
-                                        <span class="font-semibold text-slate-500 dark:text-slate-400">Gender</span> 
-                                        <span class="font-bold text-slate-800 dark:text-white text-right" x-text="selectedEmp ? (selectedEmp.jk === 'P' || selectedEmp.jk === 'Perempuan' ? 'Perempuan' : 'Laki-laki') : '-'"></span>
-                                    </div>
-                                    <div class="bg-white/90 dark:bg-slate-900/80 px-3 py-2 rounded-xl border border-emerald-100 dark:border-emerald-800/50 flex justify-between items-center shadow-xs">
-                                        <span class="font-semibold text-slate-500 dark:text-slate-400">Agama</span> 
-                                        <span class="font-bold text-slate-800 dark:text-white text-right" x-text="selectedEmp ? (selectedEmp.agama || '-') : '-'"></span>
-                                    </div>
-                                    <div class="bg-white/90 dark:bg-slate-900/80 px-3 py-2 rounded-xl border border-emerald-100 dark:border-emerald-800/50 flex justify-between items-start gap-2 shadow-xs">
-                                        <span class="font-semibold text-slate-500 dark:text-slate-400 shrink-0">Alamat</span> 
-                                        <span class="font-medium text-slate-700 dark:text-slate-200 text-right line-clamp-2" x-text="selectedEmp ? (selectedEmp.alamat || '-') : '-'"></span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Kartu Dokumen & Kontak -->
-                            <div class="bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-100/50 dark:from-emerald-950/50 dark:to-teal-950/40 dark:border-emerald-800/60 p-4 rounded-2xl border border-emerald-200 shadow-sm space-y-3 hover:shadow-md transition">
-                                <p class="text-teal-900 dark:text-teal-300 text-[10px] font-black uppercase tracking-wider pb-2 border-b border-emerald-200/70 dark:border-emerald-800/60 flex items-center gap-2">
-                                    <span class="w-6 h-6 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm"><i class="fa-solid fa-address-book"></i></span> Dokumen & Kontak
-                                </p>
-                                <div class="space-y-2.5 pt-0.5">
-                                    <div class="bg-white/90 dark:bg-slate-900/80 px-3 py-2 rounded-xl border border-emerald-100 dark:border-emerald-800/50 flex justify-between items-center shadow-xs">
-                                        <span class="font-semibold text-slate-500 dark:text-slate-400">NIK</span> 
-                                        <span class="font-mono font-bold text-slate-800 dark:text-white text-right" x-text="selectedEmp ? (selectedEmp.nik || '-') : '-'"></span>
-                                    </div>
-                                    <div class="bg-white/90 dark:bg-slate-900/80 px-3 py-2 rounded-xl border border-emerald-100 dark:border-emerald-800/50 flex justify-between items-center shadow-xs">
-                                        <span class="font-semibold text-slate-500 dark:text-slate-400">Karpeg</span> 
-                                        <span class="font-mono font-bold text-slate-800 dark:text-white text-right" x-text="selectedEmp ? (selectedEmp.karpeg || '-') : '-'"></span>
-                                    </div>
-                                    <div class="bg-white/90 dark:bg-slate-900/80 px-3 py-2 rounded-xl border border-emerald-100 dark:border-emerald-800/50 flex justify-between items-center shadow-xs">
-                                        <span class="font-semibold text-slate-500 dark:text-slate-400">NPWP</span> 
-                                        <span class="font-mono font-bold text-slate-800 dark:text-white text-right" x-text="selectedEmp ? (selectedEmp.npwp || '-') : '-'"></span>
-                                    </div>
-                                    <div class="bg-white/90 dark:bg-slate-900/80 px-3 py-2 rounded-xl border border-emerald-100 dark:border-emerald-800/50 flex justify-between items-center shadow-xs">
-                                        <span class="font-semibold text-slate-500 dark:text-slate-400">No. HP</span> 
-                                        <span class="font-bold text-emerald-700 dark:text-emerald-400 text-right" x-text="selectedEmp ? (selectedEmp.hp || '-') : '-'"></span>
-                                    </div>
-                                    <div class="bg-white/90 dark:bg-slate-900/80 px-3 py-2 rounded-xl border border-emerald-100 dark:border-emerald-800/50 flex justify-between items-center gap-2 shadow-xs">
-                                        <span class="font-semibold text-slate-500 dark:text-slate-400 shrink-0">Email</span> 
-                                        <span class="font-medium text-slate-700 dark:text-slate-200 text-right truncate" x-text="selectedEmp ? (selectedEmp.email || '-') : '-'"></span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Kartu Status Kepegawaian -->
-                            <div class="bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-100/50 dark:from-emerald-950/50 dark:to-teal-950/40 dark:border-emerald-800/60 p-4 rounded-2xl border border-emerald-200 shadow-sm space-y-3 hover:shadow-md transition">
-                                <p class="text-teal-900 dark:text-teal-300 text-[10px] font-black uppercase tracking-wider pb-2 border-b border-emerald-200/70 dark:border-emerald-800/60 flex items-center gap-2">
-                                    <span class="w-6 h-6 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm"><i class="fa-solid fa-briefcase-medical"></i></span> Status Kepegawaian
-                                </p>
-                                <div class="space-y-2.5 pt-0.5">
-                                    <div class="bg-white/90 dark:bg-slate-900/80 px-3 py-2 rounded-xl border border-emerald-100 dark:border-emerald-800/50 flex justify-between items-center shadow-xs">
-                                        <span class="font-semibold text-slate-500 dark:text-slate-400">Status Kepegawaian</span>
-                                        <span class="font-black text-emerald-700 dark:text-emerald-400 uppercase" x-text="selectedEmp ? (selectedEmp.status || '-') : '-'"></span>
-                                    </div>
-                                    <div class="bg-white/90 dark:bg-slate-900/80 px-3 py-2 rounded-xl border border-emerald-100 dark:border-emerald-800/50 flex justify-between items-center shadow-xs">
-                                        <span class="font-semibold text-slate-500 dark:text-slate-400">Profesi Utama</span>
-                                        <span class="font-black text-slate-800 dark:text-white text-right" x-text="selectedEmp ? (selectedEmp.profesi || '-') : '-'"></span>
-                                    </div>
-                                    <div class="bg-gradient-to-r from-emerald-700 to-teal-700 text-white px-3 py-2.5 rounded-xl text-center font-extrabold tracking-wide shadow-md text-[11px] flex items-center justify-center gap-2">
-                                        <i class="fa-solid fa-shield-heart text-emerald-300"></i> Pegawai Puskesmas Aktif
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Bagian 2: Riwayat Karir & SK (CPNS, PNS, Pangkat Terakhir, Jabatan) -->
-                        <div class="space-y-3">
-                            <h4 class="text-[11px] font-black text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shadow-xs"></span> Riwayat Karir, TMT & Surat Keputusan (SK)
-                            </h4>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                                <!-- Blok 1: CPNS -->
-                                <div class="bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-100/50 dark:from-emerald-950/50 dark:to-teal-950/40 dark:border-emerald-800/60 p-4 rounded-2xl border-t-4 border-t-indigo-500 border border-emerald-200 shadow-sm space-y-3 hover:shadow-md transition">
-                                    <div class="flex items-center justify-between pb-2 border-b border-emerald-200/70 dark:border-emerald-800/60">
-                                        <h4 class="font-black text-indigo-900 dark:text-indigo-300 text-xs uppercase">1. CPNS</h4>
-                                        <div class="w-7 h-7 bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center text-xs shadow-xs"><i class="fa-solid fa-file-contract"></i></div>
-                                    </div>
-                                    <div class="space-y-2">
-                                        <div class="bg-white/90 dark:bg-slate-900/80 p-2.5 rounded-xl border border-emerald-100 dark:border-emerald-800/50">
-                                            <p class="text-[10px] font-semibold text-slate-400">TMT CPNS</p>
-                                            <p class="font-extrabold text-slate-800 dark:text-white text-xs mt-0.5" x-text="selectedEmp ? formatDateDisplay(selectedEmp.tmtCpns) : '-'"></p>
-                                        </div>
-                                        <div class="bg-white/90 dark:bg-slate-900/80 p-2.5 rounded-xl border border-emerald-100 dark:border-emerald-800/50">
-                                            <p class="text-[10px] font-semibold text-slate-400">No. SK CPNS</p>
-                                            <p class="font-mono text-indigo-700 dark:text-indigo-400 font-bold text-[11px] break-all mt-0.5" x-text="selectedEmp && selectedEmp.noSkCpns ? selectedEmp.noSkCpns : '- (Belum Diisi)'"></p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Blok 2: PNS -->
-                                <div class="bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-100/50 dark:from-emerald-950/50 dark:to-teal-950/40 dark:border-emerald-800/60 p-4 rounded-2xl border-t-4 border-t-emerald-500 border border-emerald-200 shadow-sm space-y-3 hover:shadow-md transition">
-                                    <div class="flex items-center justify-between pb-2 border-b border-emerald-200/70 dark:border-emerald-800/60">
-                                        <h4 class="font-black text-emerald-900 dark:text-emerald-300 text-xs uppercase">2. PNS</h4>
-                                        <div class="w-7 h-7 bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center text-xs shadow-xs"><i class="fa-solid fa-user-shield"></i></div>
-                                    </div>
-                                    <div class="space-y-2">
-                                        <div class="bg-white/90 dark:bg-slate-900/80 p-2.5 rounded-xl border border-emerald-100 dark:border-emerald-800/50">
-                                            <p class="text-[10px] font-semibold text-slate-400">TMT PNS</p>
-                                            <p class="font-extrabold text-slate-800 dark:text-white text-xs mt-0.5" x-text="selectedEmp ? formatDateDisplay(selectedEmp.tmtPns) : '-'"></p>
-                                        </div>
-                                        <div class="bg-white/90 dark:bg-slate-900/80 p-2.5 rounded-xl border border-emerald-100 dark:border-emerald-800/50">
-                                            <p class="text-[10px] font-semibold text-slate-400">No. SK PNS</p>
-                                            <p class="font-mono text-emerald-700 dark:text-emerald-400 font-bold text-[11px] break-all mt-0.5" x-text="selectedEmp && selectedEmp.noSkPns ? selectedEmp.noSkPns : '- (Belum Diisi)'"></p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Blok 3: PANGKAT TERAKHIR -->
-                                <div class="bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-100/50 dark:from-emerald-950/50 dark:to-teal-950/40 dark:border-emerald-800/60 p-4 rounded-2xl border-t-4 border-t-amber-500 border border-emerald-200 shadow-sm space-y-3 hover:shadow-md transition">
-                                    <div class="flex items-center justify-between pb-2 border-b border-emerald-200/70 dark:border-emerald-800/60">
-                                        <h4 class="font-black text-amber-900 dark:text-amber-300 text-xs uppercase">3. Pangkat Terakhir</h4>
-                                        <div class="w-7 h-7 bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 rounded-xl flex items-center justify-center text-xs shadow-xs"><i class="fa-solid fa-layer-group"></i></div>
-                                    </div>
-                                    <div class="space-y-2">
-                                        <div class="bg-white/90 dark:bg-slate-900/80 p-2.5 rounded-xl border border-emerald-100 dark:border-emerald-800/50">
-                                            <p class="text-[10px] font-semibold text-slate-400">Pangkat / Gol.</p>
-                                            <p class="font-extrabold text-slate-800 dark:text-white text-xs mt-0.5" x-text="selectedEmp ? (selectedEmp.pangkat || '-') : '-'"></p>
-                                        </div>
-                                        <div class="bg-white/90 dark:bg-slate-900/80 p-2.5 rounded-xl border border-emerald-100 dark:border-emerald-800/50">
-                                            <p class="text-[10px] font-semibold text-slate-400">TMT Pangkat</p>
-                                            <p class="font-extrabold text-slate-800 dark:text-white text-xs mt-0.5" x-text="selectedEmp ? formatDateDisplay(selectedEmp.tmtPangkat) : '-'"></p>
-                                        </div>
-                                        <div class="bg-white/90 dark:bg-slate-900/80 p-2.5 rounded-xl border border-emerald-100 dark:border-emerald-800/50">
-                                            <p class="text-[10px] font-semibold text-slate-400">No. SK Pangkat</p>
-                                            <p class="font-mono text-amber-700 dark:text-amber-400 font-bold text-[11px] break-all mt-0.5" x-text="selectedEmp && selectedEmp.noSkPangkat ? selectedEmp.noSkPangkat : '- (Belum Diisi)'"></p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Blok 4: JABATAN -->
-                                <div class="bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-100/50 dark:from-emerald-950/50 dark:to-teal-950/40 dark:border-emerald-800/60 p-4 rounded-2xl border-t-4 border-t-teal-500 border border-emerald-200 shadow-sm space-y-3 hover:shadow-md transition">
-                                    <div class="flex items-center justify-between pb-2 border-b border-emerald-200/70 dark:border-emerald-800/60">
-                                        <h4 class="font-black text-teal-900 dark:text-teal-300 text-xs uppercase">4. Jabatan</h4>
-                                        <div class="w-7 h-7 bg-teal-50 dark:bg-teal-950 text-teal-600 dark:text-teal-400 rounded-xl flex items-center justify-center text-xs shadow-xs"><i class="fa-solid fa-award"></i></div>
-                                    </div>
-                                    <div class="space-y-2">
-                                        <div class="bg-white/90 dark:bg-slate-900/80 p-2.5 rounded-xl border border-emerald-100 dark:border-emerald-800/50">
-                                            <p class="text-[10px] font-semibold text-slate-400">Nama Jabatan</p>
-                                            <p class="font-extrabold text-slate-800 dark:text-white text-xs line-clamp-2 mt-0.5" x-text="selectedEmp ? (selectedEmp.jabatan || '-') : '-'"></p>
-                                        </div>
-                                        <div class="bg-white/90 dark:bg-slate-900/80 p-2.5 rounded-xl border border-emerald-100 dark:border-emerald-800/50">
-                                            <p class="text-[10px] font-semibold text-slate-400">TMT Jabatan</p>
-                                            <p class="font-extrabold text-slate-800 dark:text-white text-xs mt-0.5" x-text="selectedEmp ? formatDateDisplay(selectedEmp.tmtJabatan) : '-'"></p>
-                                        </div>
-                                        <div class="bg-white/90 dark:bg-slate-900/80 p-2.5 rounded-xl border border-emerald-100 dark:border-emerald-800/50">
-                                            <p class="text-[10px] font-semibold text-slate-400">No. SK Jabatan</p>
-                                            <p class="font-mono text-teal-700 dark:text-teal-400 font-bold text-[11px] break-all mt-0.5" x-text="selectedEmp && selectedEmp.noSkJabatan ? selectedEmp.noSkJabatan : '- (Belum Diisi)'"></p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Bagian 3: Kartu Pendukung (Legalitas SIP/STR, Hak Cuti, Satyalancana, KP & PAK) -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <!-- Legalitas SIP/STR -->
-                            <div class="bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-100/50 dark:from-emerald-950/50 dark:to-teal-950/40 dark:border-emerald-800/60 p-4 rounded-2xl border border-emerald-200 shadow-sm space-y-3 hover:shadow-md transition">
-                                <h4 class="font-black text-blue-800 dark:text-blue-300 text-xs flex items-center gap-2.5 border-b border-emerald-200/70 dark:border-emerald-800/60 pb-2">
-                                    <span class="w-7 h-7 bg-blue-50 dark:bg-blue-950 text-blue-600 rounded-xl flex items-center justify-center shadow-xs"><i class="fa-solid fa-id-card-clip text-xs"></i></span>
-                                    Legalitas SIP & STR (Kolom W-Z)
-                                </h4>
-                                <div class="grid grid-cols-2 gap-3 pt-0.5">
-                                    <div class="bg-white/90 dark:bg-slate-900/80 p-3 rounded-2xl border border-emerald-100 dark:border-emerald-800/50">
-                                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Nomor SIP</p>
-                                        <p class="font-extrabold text-slate-800 dark:text-slate-200 text-xs mt-1 truncate" x-text="selectedEmp ? (selectedEmp.noSip || '-') : '-'"></p>
-                                        <p class="text-[10px] text-blue-600 dark:text-blue-400 font-semibold mt-1">Exp: <span x-text="selectedEmp ? (selectedEmp.expSip || '-') : '-'"></span></p>
-                                    </div>
-                                    <div class="bg-white/90 dark:bg-slate-900/80 p-3 rounded-2xl border border-emerald-100 dark:border-emerald-800/50">
-                                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Nomor STR</p>
-                                        <p class="font-extrabold text-slate-800 dark:text-slate-200 text-xs mt-1 truncate" x-text="selectedEmp ? (selectedEmp.noStr || '-') : '-'"></p>
-                                        <p class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1">Exp: <span x-text="selectedEmp ? (selectedEmp.expStr || '-') : '-'"></span></p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Hak Cuti -->
-                            <div class="bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-100/50 dark:from-emerald-950/50 dark:to-teal-950/40 dark:border-emerald-800/60 p-4 rounded-2xl border border-emerald-200 shadow-sm space-y-3 hover:shadow-md transition">
-                                <h4 class="font-black text-amber-800 dark:text-amber-300 text-xs flex items-center gap-2.5 border-b border-emerald-200/70 dark:border-emerald-800/60 pb-2">
-                                    <span class="w-7 h-7 bg-amber-50 dark:bg-amber-950 text-amber-600 rounded-xl flex items-center justify-center shadow-xs"><i class="fa-solid fa-calendar-days text-xs"></i></span>
-                                    Manajemen Hak Cuti (Kolom AA-AB)
-                                </h4>
-                                <div class="grid grid-cols-3 gap-2.5 text-center pt-0.5">
-                                    <div class="bg-white/90 dark:bg-slate-900/80 p-2.5 rounded-2xl border border-emerald-100 dark:border-emerald-800/50">
-                                        <p class="text-[10px] text-slate-400 font-bold uppercase">Kuota</p>
-                                        <p class="font-black text-slate-800 dark:text-white text-sm mt-1" x-text="selectedEmp ? ((selectedEmp.kuotaCuti || 12) + ' Hr') : '-'"></p>
-                                    </div>
-                                    <div class="bg-amber-50/70 dark:bg-amber-950/30 p-2.5 rounded-2xl border border-amber-100 dark:border-amber-900/50">
-                                        <p class="text-[10px] text-amber-600 dark:text-amber-400 font-bold uppercase">Terpakai</p>
-                                        <p class="font-black text-amber-700 dark:text-amber-400 text-sm mt-1" x-text="selectedEmp ? ((selectedEmp.cutiTerpakai || 0) + ' Hr') : '-'"></p>
-                                    </div>
-                                    <div class="bg-emerald-50/70 dark:bg-emerald-950/30 p-2.5 rounded-2xl border border-emerald-100 dark:border-emerald-900/50">
-                                        <p class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold uppercase">Sisa</p>
-                                        <p class="font-black text-emerald-700 dark:text-emerald-400 text-sm mt-1" x-text="selectedEmp ? (((selectedEmp.kuotaCuti || 12) - (selectedEmp.cutiTerpakai || 0)) + ' Hr') : '-'"></p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Satyalancana -->
-                            <div class="bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-100/50 dark:from-emerald-950/50 dark:to-teal-950/40 dark:border-emerald-800/60 p-4 rounded-2xl border border-emerald-200 shadow-sm space-y-3 hover:shadow-md transition">
-                                <h4 class="font-black text-purple-800 dark:text-purple-300 text-xs flex items-center gap-2.5 border-b border-emerald-200/70 dark:border-emerald-800/60 pb-2">
-                                    <span class="w-7 h-7 bg-purple-50 dark:bg-purple-950 text-purple-600 rounded-xl flex items-center justify-center shadow-xs"><i class="fa-solid fa-award text-xs"></i></span>
-                                    Satyalancana (Kolom AC-AE)
-                                </h4>
-                                <div class="grid grid-cols-3 gap-2.5 text-center pt-0.5">
-                                    <div class="bg-white/90 dark:bg-slate-900/80 p-2.5 rounded-2xl border border-emerald-100 dark:border-emerald-800/50">
-                                        <p class="text-[10px] text-slate-400 font-bold uppercase">10 Tahun</p>
-                                        <p class="font-bold text-slate-700 dark:text-slate-300 text-[11px] truncate mt-1" x-text="selectedEmp ? (selectedEmp.piagam10 || '-') : '-'"></p>
-                                    </div>
-                                    <div class="bg-white/90 dark:bg-slate-900/80 p-2.5 rounded-2xl border border-emerald-100 dark:border-emerald-800/50">
-                                        <p class="text-[10px] text-slate-400 font-bold uppercase">20 Tahun</p>
-                                        <p class="font-bold text-slate-700 dark:text-slate-300 text-[11px] truncate mt-1" x-text="selectedEmp ? (selectedEmp.piagam20 || '-') : '-'"></p>
-                                    </div>
-                                    <div class="bg-white/90 dark:bg-slate-900/80 p-2.5 rounded-2xl border border-emerald-100 dark:border-emerald-800/50">
-                                        <p class="text-[10px] text-slate-400 font-bold uppercase">30 Tahun</p>
-                                        <p class="font-bold text-slate-700 dark:text-slate-300 text-[11px] truncate mt-1" x-text="selectedEmp ? (selectedEmp.piagam30 || '-') : '-'"></p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- KP & PAK -->
-                            <div class="bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-100/50 dark:from-emerald-950/50 dark:to-teal-950/40 dark:border-emerald-800/60 p-4 rounded-2xl border border-emerald-200 shadow-sm space-y-3 hover:shadow-md transition">
-                                <h4 class="font-black text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2.5 border-b border-emerald-200/70 dark:border-emerald-800/60 pb-2">
-                                    <span class="w-7 h-7 bg-emerald-50 dark:bg-emerald-950 text-emerald-600 rounded-xl flex items-center justify-center shadow-xs"><i class="fa-solid fa-arrow-trend-up text-xs"></i></span>
-                                    KP & PAK (Kolom AF-AJ)
-                                </h4>
-                                <div class="space-y-2 text-xs pt-0.5">
-                                    <div class="flex justify-between items-center bg-white/90 dark:bg-slate-900/80 px-3 py-2 rounded-xl border border-emerald-100 dark:border-emerald-800/50 shadow-xs">
-                                        <span class="font-semibold text-slate-500">PAK Pangkat (AF)</span>
-                                        <span><strong class="text-emerald-700 dark:text-emerald-400" x-text="selectedEmp ? (selectedEmp.pakPangkat || '0') : '0'"></strong> <span class="text-[10px] text-slate-400">/ Target <span x-text="selectedEmp ? (selectedEmp.targetPakPangkat || '0') : '0'"></span></span></span>
-                                    </div>
-                                    <div class="flex justify-between items-center bg-white/90 dark:bg-slate-900/80 px-3 py-2 rounded-xl border border-emerald-100 dark:border-emerald-800/50 shadow-xs">
-                                        <span class="font-semibold text-slate-500">PAK Jabatan (AH)</span>
-                                        <span><strong class="text-blue-700 dark:text-blue-400" x-text="selectedEmp ? (selectedEmp.pakJabatan || '0') : '0'"></strong> <span class="text-[10px] text-slate-400">/ Target <span x-text="selectedEmp ? (selectedEmp.targetPakJabatan || '0') : '0'"></span></span></span>
-                                    </div>
-                                    <div class="flex justify-between items-center bg-white/90 dark:bg-slate-900/80 px-3 py-2 rounded-xl border border-emerald-100 dark:border-emerald-800/50 shadow-xs">
-                                        <span class="font-semibold text-slate-500">Formasi Jabatan (AJ)</span>
-                                        <span class="font-extrabold text-slate-800 dark:text-slate-200" x-text="selectedEmp ? (selectedEmp.formasiJabatan || 'Tersedia') : 'Tersedia'"></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Footer Modal Detail -->
-                        <div class="flex justify-between items-center pt-5 border-t border-slate-200 dark:border-slate-800">
-                            <div class="flex items-center gap-2" x-show="userRole === 'admin'">
-                                <button type="button" @click="openDetailModal = false; editEmployee(selectedEmp)" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-sm flex items-center gap-1.5">
-                                    <i class="fa-solid fa-pen-to-square"></i> Edit Data
-                                </button>
-                                <button type="button" @click="openDetailModal = false; confirmDeleteEmployee(selectedEmp)" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-sm flex items-center gap-1.5">
-                                    <i class="fa-solid fa-trash-can"></i> Hapus
-                                </button>
-                            </div>
-                            <div x-show="userRole !== 'admin'"></div>
-                            <button type="button" @click="openDetailModal = false" class="bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs font-bold px-6 py-2.5 rounded-xl transition shadow-md">Tutup Jendela</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- MODAL EDIT SPESIFIK -->
-            <div x-show="openSpecificModal" x-cloak class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-                <div @click.away="openSpecificModal = false" class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-3xl shadow-2xl w-full overflow-hidden border border-slate-200 transition-colors duration-200" :class="activeSection === 'pelatihan' ? 'max-w-2xl' : 'max-w-lg'">
-                    <div class="bg-blue-600 text-white p-5 flex justify-between items-center">
-                        <div class="flex items-center gap-3">
-                            <div class="bg-blue-700 p-2.5 rounded-2xl text-white shadow-md">
-                                <i class="fa-solid fa-pen-to-square"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-sm" x-text="specificTitle"></h3>
-                                <p class="text-[11px] text-blue-100" x-text="editForm.nama + ' (NIP: ' + editForm.nip + ')'"></p>
-                            </div>
-                        </div>
-                        <button @click="openSpecificModal = false" class="text-blue-100 hover:text-white p-1 transition"><i class="fa-solid fa-xmark text-xl"></i></button>
-                    </div>
-
-                    <form @submit.prevent="saveSpecificData()" class="p-6 space-y-4 text-xs max-h-[80vh] overflow-y-auto">
-                        <template x-if="activeSection === 'kgb'">
-                            <div class="space-y-3">
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">TMT CPNS / Tanggal Mulai Tugas (Kolom S)</label>
-                                    <input type="date" x-model="editForm.tmtCpns" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 text-xs">
-                                </div>
-                            </div>
-                        </template>
-
-                        <template x-if="activeSection === 'sipsr'">
-                            <div class="space-y-3">
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">No. SIP (Kolom W)</label>
-                                    <input type="text" x-model="editForm.noSip" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Masa Berlaku SIP / Exp (Kolom X)</label>
-                                    <input type="text" x-model="editForm.expSip" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">No. STR (Kolom Y)</label>
-                                    <input type="text" x-model="editForm.noStr" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Masa Berlaku STR / Exp (Kolom Z)</label>
-                                    <input type="text" x-model="editForm.expStr" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 text-xs">
-                                </div>
-                            </div>
-                        </template>
-
-                        <template x-if="activeSection === 'cuti'">
-                            <div class="space-y-3">
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Jumlah Cuti yang Diambil / Terpakai (Kolom AB)</label>
-                                    <input type="number" x-model="editForm.cutiTerpakai" min="0" max="12" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 text-xs">
-                                </div>
-                            </div>
-                        </template>
-
-                        <template x-if="activeSection === 'satya'">
-                            <div class="space-y-3">
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Nomor Piagam Satyalancana 10 Tahun (Kolom AC)</label>
-                                    <input type="text" x-model="editForm.piagam10" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Nomor Piagam Satyalancana 20 Tahun (Kolom AD)</label>
-                                    <input type="text" x-model="editForm.piagam20" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Nomor Piagam Satyalancana 30 Tahun (Kolom AE)</label>
-                                    <input type="text" x-model="editForm.piagam30" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 text-xs">
-                                </div>
-                            </div>
-                        </template>
-
-                        <template x-if="activeSection === 'kppak'">
-                            <div class="space-y-3">
-                                <div class="grid grid-cols-2 gap-3">
-                                    <div>
-                                        <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">PAK Pangkat Dimiliki (Kolom AF)</label>
-                                        <input type="text" x-model="editForm.pakPangkat" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 text-xs">
-                                    </div>
-                                    <div>
-                                        <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Target PAK Pangkat (Kolom AG)</label>
-                                        <input type="text" x-model="editForm.targetPakPangkat" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 text-xs">
-                                    </div>
-                                </div>
-                                <div class="grid grid-cols-2 gap-3">
-                                    <div>
-                                        <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">PAK Jabatan Dimiliki (Kolom AH)</label>
-                                        <input type="text" x-model="editForm.pakJabatan" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 text-xs">
-                                    </div>
-                                    <div>
-                                        <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Target PAK Jabatan (Kolom AI)</label>
-                                        <input type="text" x-model="editForm.targetPakJabatan" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 text-xs">
-                                    </div>
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Status Formasi Jabatan (Kolom AJ)</label>
-                                    <select x-model="editForm.formasiJabatan" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 text-xs">
-                                        <option value="Tersedia">Tersedia</option>
-                                        <option value="Penuh">Penuh</option>
-                                        <option value="Kosong">Kosong</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </template>
-
-                        <template x-if="activeSection === 'pelatihan'">
-                            <div class="space-y-4">
-                                <div class="bg-indigo-50 dark:bg-indigo-950/40 dark:border-indigo-900/60 p-3.5 rounded-2xl border border-indigo-100">
-                                    <p class="font-bold text-indigo-900 dark:text-indigo-300 text-[11px] mb-2"><i class="fa-solid fa-list-check mr-1"></i> Daftar Pelatihan Tercatat:</p>
-                                    <template x-if="editForm.existingPelatihanItems && editForm.existingPelatihanItems.length > 0 && editForm.existingPelatihanItems[0].nama !== '-'">
-                                        <div class="space-y-1.5 max-h-40 overflow-y-auto pr-1">
-                                            <template x-for="(item, idx) in editForm.existingPelatihanItems" :key="idx">
-                                                <div class="bg-white dark:bg-slate-800 dark:border-slate-700 border border-indigo-200 rounded-xl p-2 flex justify-between items-start gap-2">
-                                                    <div>
-                                                        <p class="font-bold text-slate-800 dark:text-white text-[11px]" x-text="item.nama"></p>
-                                                        <p class="text-[10px] text-slate-500 dark:text-slate-400">
-                                                            <span x-text="item.penyelenggara || '-'"></span> | 
-                                                            <span x-text="formatDateDisplay(item.tglMulai)"></span> s.d. <span x-text="formatDateDisplay(item.tglSelesai)"></span> | 
-                                                            <span class="font-semibold text-indigo-700 dark:text-indigo-400" x-text="(item.jpl || '0') + ' JPL'"></span> | 
-                                                            <span class="font-semibold text-emerald-700 dark:text-emerald-400" x-text="(item.skp || '0') + ' SKP'"></span>
-                                                        </p>
-                                                    </div>
-                                                    <button type="button" @click="removeTrainingItem(idx)" class="text-red-500 hover:text-red-700 p-1">
-                                                        <i class="fa-solid fa-trash-can text-xs"></i>
-                                                    </button>
-                                                </div>
-                                            </template>
-                                        </div>
-                                    </template>
-                                </div>
-
-                                <div class="bg-slate-50 dark:bg-slate-800/60 dark:border-slate-700 p-4 rounded-2xl border border-slate-200 space-y-3">
-                                    <p class="font-bold text-slate-800 dark:text-white text-xs flex items-center gap-1.5">
-                                        <i class="fa-solid fa-circle-plus text-indigo-600"></i> Tambah Pelatihan Baru
-                                    </p>
-                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                        <div class="md:col-span-2">
-                                            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Nama Pelatihan</label>
-                                            <input type="text" x-model="editForm.newTraining.nama" placeholder="Contoh: Pelatihan Manajemen Mutu" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                        </div>
-                                        <div class="md:col-span-2">
-                                            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Yang Mengadakan (Penyelenggara)</label>
-                                            <input type="text" x-model="editForm.newTraining.penyelenggara" placeholder="Contoh: Bapelkes DIY" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                        </div>
-                                        <div>
-                                            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Tanggal Mulai</label>
-                                            <input type="date" x-model="editForm.newTraining.tglMulai" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                        </div>
-                                        <div>
-                                            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Tanggal Selesai</label>
-                                            <input type="date" x-model="editForm.newTraining.tglSelesai" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                        </div>
-                                        <div>
-                                            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Jumlah JPL</label>
-                                            <input type="number" step="0.5" min="0" x-model="editForm.newTraining.jpl" placeholder="30" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                        </div>
-                                        <div>
-                                            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Jumlah SKP</label>
-                                            <input type="number" step="0.1" min="0" x-model="editForm.newTraining.skp" placeholder="4.5" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </template>
-
-                        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-                            <button type="button" @click="openSpecificModal = false" class="bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold px-4 py-2 rounded-xl hover:bg-slate-300 transition">Batal</button>
-                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-5 py-2 rounded-xl transition shadow-sm flex items-center gap-1.5">
-                                <i class="fa-solid fa-floppy-disk"></i> Simpan & Update Sheets
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-
-            <!-- MODAL EDIT LENGKAP PEGAWAI -->
-            <div x-show="openEditModal" x-cloak class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-                <div @click.away="openEditModal = false" class="bg-white dark:bg-slate-900 dark:border-slate-800 rounded-3xl shadow-2xl max-w-4xl w-full overflow-hidden border border-slate-200 transition-colors duration-200">
-                    <div class="bg-amber-600 text-white p-5 flex justify-between items-center">
-                        <div class="flex items-center gap-3">
-                            <div class="bg-amber-700 p-2.5 rounded-2xl text-white shadow-md">
-                                <i class="fa-solid fa-user-pen"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-sm">Edit Data Pegawai Lengkap (Kolom B s.d. AL)</h3>
-                                <p class="text-[11px] text-amber-100" x-text="editForm.nama + ' (NIP: ' + editForm.nip + ')'"></p>
-                            </div>
-                        </div>
-                        <button @click="openEditModal = false" class="text-amber-100 hover:text-white p-1 transition"><i class="fa-solid fa-xmark text-xl"></i></button>
-                    </div>
-
-                    <form @submit.prevent="saveFullEmployeeEdit()" class="p-6 space-y-4 text-xs max-h-[78vh] overflow-y-auto">
-                        <div class="bg-slate-50 dark:bg-slate-800/60 dark:border-slate-700 p-4 rounded-2xl border border-slate-200 space-y-3">
-                            <h4 class="font-bold text-slate-800 dark:text-white border-b dark:border-slate-700 pb-1 flex items-center gap-1.5"><i class="fa-solid fa-user text-amber-600"></i> I. Identitas, Dokumen, & Kontak (Kolom B - K, P - R)</h4>
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Nama Lengkap & Gelar (Kolom B) *</label>
-                                    <input type="text" x-model="editForm.nama" required class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Tempat, Tanggal Lahir (Kolom C-D)</label>
-                                    <input type="text" x-model="editForm.ttl" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Jenis Kelamin (Kolom E)</label>
-                                    <select x-model="editForm.jk" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                        <option value="L">Laki-laki</option>
-                                        <option value="P">Perempuan</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">No. Karpeg (Kolom F)</label>
-                                    <input type="text" x-model="editForm.karpeg" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">NIP (Kolom G) *</label>
-                                    <input type="text" x-model="editForm.nip" required class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">NIK (Kolom H)</label>
-                                    <input type="text" x-model="editForm.nik" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">NPWP (Kolom I)</label>
-                                    <input type="text" x-model="editForm.npwp" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Agama (Kolom J)</label>
-                                    <input type="text" x-model="editForm.agama" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">No. HP / WA (Kolom Q)</label>
-                                    <input type="text" x-model="editForm.hp" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Email (Kolom R)</label>
-                                    <input type="email" x-model="editForm.email" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div class="md:col-span-3">
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Alamat Domisili (Kolom K)</label>
-                                    <input type="text" x-model="editForm.alamat" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-amber-50/50 dark:bg-amber-950/30 dark:border-amber-900/50 p-4 rounded-2xl border border-amber-100 space-y-3">
-                            <h4 class="font-bold text-amber-900 dark:text-amber-300 border-b dark:border-amber-900/60 pb-1 flex items-center gap-1.5"><i class="fa-solid fa-briefcase text-amber-600"></i> II. Kepegawaian, TMT, & Nomor SK (Kolom L - V)</h4>
-                            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Status (Kolom L)</label>
-                                    <select x-model="editForm.status" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                        <option value="PNS">PNS</option>
-                                        <option value="PPPK">PPPK</option>
-                                        <option value="PPPK PW">PPPK PW</option>
-                                        <option value="Non-ASN">Non-ASN</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Profesi (Kolom M) *</label>
-                                    <input type="text" x-model="editForm.profesi" required class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Jabatan (Kolom N)</label>
-                                    <input type="text" x-model="editForm.jabatan" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Pangkat / Gol (Kolom O)</label>
-                                    <input type="text" x-model="editForm.pangkat" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">TMT CPNS (Kolom S)</label>
-                                    <input type="date" x-model="editForm.tmtCpns" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">TMT PNS (Kolom T)</label>
-                                    <input type="date" x-model="editForm.tmtPns" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">TMT Pangkat Terakhir (Kolom U)</label>
-                                    <input type="date" x-model="editForm.tmtPangkat" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">TMT Jabatan (Kolom V)</label>
-                                    <input type="date" x-model="editForm.tmtJabatan" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">No. SK CPNS</label>
-                                    <input type="text" x-model="editForm.noSkCpns" placeholder="Nomor SK CPNS" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">No. SK PNS</label>
-                                    <input type="text" x-model="editForm.noSkPns" placeholder="Nomor SK PNS" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-amber-800 dark:text-amber-300 mb-1">No. SK Pangkat Terakhir</label>
-                                    <input type="text" x-model="editForm.noSkPangkat" placeholder="Nomor SK Pangkat Terakhir" class="w-full bg-white dark:bg-slate-900 dark:border-amber-600/70 dark:text-white border border-amber-300 rounded-xl p-2 text-xs font-semibold">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">No. SK Jabatan</label>
-                                    <input type="text" x-model="editForm.noSkJabatan" placeholder="Nomor SK Jabatan" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-blue-50/50 dark:bg-blue-950/30 dark:border-blue-900/50 p-4 rounded-2xl border border-blue-100 space-y-3">
-                            <h4 class="font-bold text-blue-900 dark:text-blue-300 border-b dark:border-blue-900/60 pb-1 flex items-center gap-1.5"><i class="fa-solid fa-id-card-clip text-blue-600"></i> III. Legalitas SIP/STR & Hak Cuti (Kolom W - AB)</h4>
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">No. SIP (Kolom W)</label>
-                                    <input type="text" x-model="editForm.noSip" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Exp. SIP (Kolom X)</label>
-                                    <input type="text" x-model="editForm.expSip" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Kuota Cuti (Kolom AA)</label>
-                                    <input type="number" x-model="editForm.kuotaCuti" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">No. STR (Kolom Y)</label>
-                                    <input type="text" x-model="editForm.noStr" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Exp. STR (Kolom Z)</label>
-                                    <input type="text" x-model="editForm.expStr" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Cuti Terpakai (Kolom AB)</label>
-                                    <input type="number" x-model="editForm.cutiTerpakai" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-purple-50/50 dark:bg-purple-950/30 dark:border-purple-900/50 p-4 rounded-2xl border border-purple-100 space-y-3">
-                            <h4 class="font-bold text-purple-900 dark:text-purple-300 border-b dark:border-purple-900/60 pb-1 flex items-center gap-1.5"><i class="fa-solid fa-award text-purple-600"></i> IV. Satyalancana, PAK, Formasi, & Pelatihan (Kolom AC - AL)</h4>
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Piagam 10 Thn (Kolom AC)</label>
-                                    <input type="text" x-model="editForm.piagam10" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Piagam 20 Thn (Kolom AD)</label>
-                                    <input type="text" x-model="editForm.piagam20" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Piagam 30 Thn (Kolom AE)</label>
-                                    <input type="text" x-model="editForm.piagam30" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">PAK Pangkat (Kolom AF)</label>
-                                    <input type="text" x-model="editForm.pakPangkat" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Target PAK Pangkat (Kolom AG)</label>
-                                    <input type="text" x-model="editForm.targetPakPangkat" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Formasi Jabatan (Kolom AJ)</label>
-                                    <select x-model="editForm.formasiJabatan" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                        <option value="Tersedia">Tersedia</option>
-                                        <option value="Penuh">Penuh</option>
-                                        <option value="Kosong">Kosong</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">PAK Jabatan (Kolom AH)</label>
-                                    <input type="text" x-model="editForm.pakJabatan" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Target PAK Jabatan (Kolom AI)</label>
-                                    <input type="text" x-model="editForm.targetPakJabatan" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Link Folder Arsip (Kolom AK)</label>
-                                    <input type="text" x-model="editForm.linkFolder" class="w-full bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                </div>
-                            </div>
-                            <div class="pt-2 border-t border-purple-200/60 dark:border-purple-900/60">
-                                <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Kelola Pelatihan (Kolom AL)</label>
-                                <template x-if="editForm.existingPelatihanItems && editForm.existingPelatihanItems.length > 0 && editForm.existingPelatihanItems[0].nama !== '-'">
-                                    <div class="space-y-1.5 max-h-32 overflow-y-auto mb-2 pr-1">
-                                        <template x-for="(item, idx) in editForm.existingPelatihanItems" :key="idx">
-                                            <div class="bg-white dark:bg-slate-900 dark:border-slate-700 border border-purple-200 rounded-xl p-2 flex justify-between items-center gap-2">
-                                                <div>
-                                                    <p class="font-bold text-slate-800 dark:text-white text-[11px]" x-text="item.nama"></p>
-                                                    <p class="text-[10px] text-slate-500 dark:text-slate-400" x-text="(item.penyelenggara || '-') + ' | ' + (item.jpl || '0') + ' JPL | ' + (item.skp || '0') + ' SKP'"></p>
-                                                </div>
-                                                <button type="button" @click="editForm.existingPelatihanItems.splice(idx, 1)" class="text-red-500 hover:text-red-700 p-1">
-                                                    <i class="fa-solid fa-trash-can text-xs"></i>
-                                                </button>
-                                            </div>
-                                        </template>
-                                    </div>
-                                </template>
-                                <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
-                                    <input type="text" x-model="editForm.newTraining.nama" placeholder="Nama Pelatihan Baru" class="bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                    <input type="text" x-model="editForm.newTraining.penyelenggara" placeholder="Penyelenggara" class="bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
-                                    <div class="grid grid-cols-2 gap-1">
-                                        <input type="date" x-model="editForm.newTraining.tglMulai" class="bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-[11px]">
-                                        <input type="date" x-model="editForm.newTraining.tglSelesai" class="bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-[11px]">
-                                    </div>
-                                </div>
-                            </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">9. URL Folder Dok Lain</label>
+                            <input type="url" x-model="tempDriveLinks.dokLain" placeholder="https://drive.google.com/drive/folders/..." class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 text-xs font-mono">
                         </div>
 
                         <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
@@ -2230,13 +1541,15 @@
                 lastDownloadedFile: '',
 
                 driveLinks: {
-                    skCpns: 'https://drive.google.com/',
-                    skPns: 'https://drive.google.com/',
-                    skPangkat: 'https://drive.google.com/',
-                    skJabatan: 'https://drive.google.com/',
-                    kp4: 'https://drive.google.com/',
-                    skp: 'https://drive.google.com/',
-                    pelatihan: 'https://drive.google.com/'
+                    skCpns: 'https://drive.google.com/drive/folders/1f-QxL-zEUkSwft79D6Kp7CG_ubE50iFY?usp=sharing',
+                    skPns: 'https://drive.google.com/drive/folders/1ZmWL824rLFYgE3zIkA70sR17y63s8_aw?usp=sharing',
+                    skPangkat: 'https://drive.google.com/drive/folders/1qSbcFRQIhxneW4_pk2MbjyUYf-Z6Ytmh?usp=sharing',
+                    skJabatan: 'https://drive.google.com/drive/folders/1Al4sOWDxo4_DFT532LRnE07LG0OV798T?usp=sharing',
+                    kp4: 'https://drive.google.com/drive/folders/1WIPFlWqqtP7O1ED5kIsSvj0Am2YJ6oyN?usp=sharing',
+                    skp: 'https://drive.google.com/drive/folders/1y559zhbM7D7EP1kgdXBX2q4FuwUMbWDe?usp=sharing',
+                    pelatihan: 'https://drive.google.com/drive/folders/12-NjoOUnOYvKJ55Bj9u8ZEmbJPgprbi-?usp=sharing',
+                    ijasah: 'https://drive.google.com/drive/folders/1jRFG73Oy5h1ve_-4z2cjAaIMOxbZLG5E?usp=sharing',
+                    dokLain: 'https://drive.google.com/drive/folders/1EKGNYLdsGdkWSMQbrHR6FWFDzL4b-CYL?usp=sharing'
                 },
 
                 tempDriveLinks: {
@@ -2246,7 +1559,9 @@
                     skJabatan: '',
                     kp4: '',
                     skp: '',
-                    pelatihan: ''
+                    pelatihan: '',
+                    ijasah: '',
+                    dokLain: ''
                 },
 
                 activeTab: 'dashboard',
@@ -2257,10 +1572,12 @@
                     { id: 'sipsr', name: 'Legalitas SIP/STR', icon: 'fa-solid fa-id-card-clip' },
                     { id: 'cuti', name: 'Hak Cuti', icon: 'fa-solid fa-calendar-days' },
                     { id: 'satya', name: 'Satyalancana', icon: 'fa-solid fa-award' },
-                    { id: 'kppak', name: 'KP & PAK', icon: 'fa-solid fa-arrow-trend-up' },
                     { id: 'pelatihan', name: 'Pelatihan', icon: 'fa-solid fa-graduation-cap' },
-                    { id: 'drive', name: 'Arsip Drive', icon: 'fa-brands fa-google-drive' }
+                    { id: 'drive', name: 'Arsip Drive', icon: 'fa-brands fa-google-drive', adminOnly: true }
                 ],
+                get visibleTabs() {
+                    return this.tabs.filter(t => !t.adminOnly || this.userRole === 'admin');
+                },
                 employees: [],
                 search: '',
                 searchCuti: '',
@@ -2280,13 +1597,13 @@
                 toastMessage: '',
                 toastType: 'info',
 
-                syncUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRYlZ5M_f2c5pZ4R7y0C6L1h6d5q8X8W2B7C8Y8C6W8Y9p3q4r5s6t7u8v9w0x1y2z3/pub?output=csv',
-                appsScriptUrl: '',
+                syncUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR3kb-q-cDl3sOCu4HTbD23torFn2h49toqVb7s_kydsGnXQT-i9WLEeVbwsxfBqYR0PutNtg7DgHeq/pub?output=csv',
+                appsScriptUrl: 'https://script.google.com/macros/s/AKfycbylswioRSr5tqfXlU4_qPZQ3ZoNYaZ-JbnFmm4uuVq-SqkLJO_AnU3ris7ug2qc-btz9g/exec',
                 syncStatus: 'offline',
                 lastSyncTime: '',
                 syncMsg: '',
                 syncError: false,
-                autoSyncInterval: 0,
+                autoSyncInterval: 5,
                 syncTimer: null,
 
                 selectedEmp: null,
@@ -3074,6 +2391,7 @@
                     } else if (inputUser === viewerUser && inputPass === viewerPass) {
                         this.isLoggedIn = true;
                         this.userRole = 'viewer';
+                        if (this.activeTab === 'drive') this.activeTab = 'dashboard';
                         this.loginError = false;
                         localStorage.setItem('sikep_user_login', this.savedViewerUser);
                         localStorage.setItem('sikep_user_role', 'viewer');
@@ -3131,6 +2449,7 @@
                 logout() {
                     this.isLoggedIn = false;
                     this.userRole = 'viewer';
+                    this.activeTab = 'dashboard';
                     this.username = '';
                     this.password = '';
                     localStorage.removeItem('sikep_user_login');
