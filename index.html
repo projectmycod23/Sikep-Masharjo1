@@ -896,7 +896,7 @@
                     <div x-show="selectedEmp" class="p-6 space-y-4 text-xs max-h-[75vh] overflow-y-auto">
                         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
                             <div><span class="text-[10px] text-slate-400 font-bold block">TTL</span><span class="font-bold text-slate-800 dark:text-slate-100" x-text="selectedEmp ? (selectedEmp.ttl || '-') : '-'"></span></div>
-                            <div><span class="text-[10px] text-slate-400 font-bold block">Jenis Kelamin</span><span class="font-bold text-slate-800 dark:text-slate-100" x-text="selectedEmp ? (selectedEmp.jk === 'P' ? 'Perempuan' : 'Laki-laki') : '-'"></span></div>
+                            <div><span class="text-[10px] text-slate-400 font-bold block">Jenis Kelamin</span><span class="font-bold text-slate-800 dark:text-slate-100" x-text="selectedEmp ? formatGenderLabel(selectedEmp.jk) : '-'"></span></div>
                             <div><span class="text-[10px] text-slate-400 font-bold block">Agama</span><span class="font-bold text-slate-800 dark:text-slate-100" x-text="selectedEmp ? (selectedEmp.agama || '-') : '-'"></span></div>
                             <div><span class="text-[10px] text-slate-400 font-bold block">NIK</span><span class="font-mono font-bold text-slate-800 dark:text-slate-100" x-text="selectedEmp ? (selectedEmp.nik || '-') : '-'"></span></div>
                             <div><span class="text-[10px] text-slate-400 font-bold block">NPWP</span><span class="font-mono font-bold text-slate-800 dark:text-slate-100" x-text="selectedEmp ? (selectedEmp.npwp || '-') : '-'"></span></div>
@@ -1824,6 +1824,22 @@
                     return val;
                 },
 
+                normalizeGender(val) {
+                    if (!val) return 'L';
+                    const g = val.toString().trim().toLowerCase();
+                    if (g === 'p' || g.startsWith('perempuan') || g.startsWith('wanita') || g === 'f' || g.startsWith('female')) {
+                        return 'P';
+                    }
+                    return 'L';
+                },
+
+                formatGenderLabel(val) {
+                    if (val === undefined || val === null || val.toString().trim() === '' || val.toString().trim() === '-') {
+                        return '-';
+                    }
+                    return this.normalizeGender(val) === 'P' ? 'Perempuan' : 'Laki-laki';
+                },
+
                 showToast(msg, type = 'info') {
                     this.toastMessage = msg;
                     this.toastType = type;
@@ -2027,12 +2043,13 @@
                                 const tempatLahir = clean(2);
                                 const tglLahir = clean(3);
                                 let ttlGabung = tempatLahir && tglLahir && tglLahir !== '-' ? `${tempatLahir}, ${tglLahir}` : (tempatLahir || tglLahir || '-');
+                                const rawJk = clean(4);
 
                                 newEmps.push(this.enrichEmpData({
                                     id: clean(0) || ('EMP-' + i),
                                     nama: namaVal || ('Pegawai ' + i),
                                     ttl: ttlGabung,
-                                    jk: clean(4) || 'L',
+                                    jk: rawJk ? this.normalizeGender(rawJk) : 'L',
                                     karpeg: clean(5) || '-',
                                     nip: nipVal || ('NON-NIP-' + i),
                                     nik: clean(7) || '-',
@@ -2208,7 +2225,7 @@
                         originalNip: emp.nip || '',
                         nama: emp.nama || '',
                         ttl: emp.ttl || '',
-                        jk: emp.jk || 'L',
+                        jk: this.normalizeGender(emp.jk),
                         karpeg: emp.karpeg || '',
                         nip: emp.nip || '',
                         nik: emp.nik || '',
@@ -2354,12 +2371,14 @@
                     const kgbInfo = this.calcKgbInfo(emp.tmtCpns);
                     const sipStatus = this.calcSipStatus(emp.expSip);
                     const cleanProfesi = this.normalizeProfesi(emp.profesi);
+                    const cleanJk = this.normalizeGender(emp.jk);
                     let items = [];
                     if (Array.isArray(emp.pelatihanItems)) items = emp.pelatihanItems;
                     else if (emp.pelatihanRaw !== undefined) items = this.parseTrainingRaw(emp.pelatihanRaw);
                     else if (emp.pelatihanList !== undefined) items = this.parseTrainingRaw(emp.pelatihanList);
                     return {
                         ...emp,
+                        jk: cleanJk,
                         profesi: cleanProfesi,
                         siklusKgb: kgbInfo.siklus,
                         nextKgbBulanTahun: kgbInfo.bulanTahun,
