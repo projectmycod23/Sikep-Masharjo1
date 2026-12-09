@@ -184,6 +184,14 @@
                         </div>
                     </template>
 
+                    <span x-show="userRole === 'export_viewer'" class="inline-flex items-center gap-1.5 bg-sky-500/20 text-sky-300 text-[10px] font-bold px-2.5 py-1 rounded-full border border-sky-500/30">
+                        <i class="fa-solid fa-file-arrow-down text-[9px]"></i> Lihat & Unduh PDF
+                    </span>
+
+                    <span x-show="userRole === 'viewer'" class="inline-flex items-center gap-1.5 bg-slate-700/80 text-slate-300 text-[10px] font-bold px-2.5 py-1 rounded-full border border-slate-600">
+                        <i class="fa-solid fa-eye text-[9px]"></i> Murni Lihat
+                    </span>
+
                     <!-- Status Koneksi Sheets setelah tombol Tambah Pegawai -->
                     <span x-show="syncStatus === 'connected'" class="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-400 text-[11px] font-semibold px-2.5 py-1.5 rounded-xl border border-emerald-500/30">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Sheets Connected
@@ -233,7 +241,7 @@
                     <span>Tampilan Data: <span class="text-emerald-700 dark:text-emerald-400 uppercase" x-text="activeTab"></span></span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button x-show="activeTab !== 'drive'" @click="downloadTabPdf()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm flex items-center gap-1.5">
+                    <button x-show="activeTab !== 'drive' && (userRole === 'admin' || userRole === 'export_viewer')" @click="downloadTabPdf()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm flex items-center gap-1.5">
                         <i class="fa-solid fa-file-pdf"></i> Unduh PDF (F4 Landscape)
                     </button>
                 </div>
@@ -1560,41 +1568,41 @@
                         </div>
                         <div>
                             <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Username Admin Baru</label>
-                            <input type="text" x-model="newUsername" placeholder="Username admin baru" required class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 text-xs">
-                        </div>
-                        <div>
-                            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Password Admin Baru</label>
-                            <div class="relative">
-                                <input :type="showNewPassword ? 'text' : 'password'" x-model="newPassword" placeholder="Password admin baru" required class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 pr-10 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                                <button type="button" @click="showNewPassword = !showNewPassword" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
-                                    <i class="fa-solid" :class="showNewPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Konfirmasi Password Baru</label>
-                            <div class="relative">
-                                <input :type="showConfirmPassword ? 'text' : 'password'" x-model="confirmPassword" placeholder="Konfirmasi password baru" required class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2.5 pr-10 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                                <button type="button" @click="showConfirmPassword = !showConfirmPassword" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
-                                    <i class="fa-solid" :class="showConfirmPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="border-t border-slate-200 dark:border-slate-800 pt-3">
-                            <p class="font-bold text-slate-700 dark:text-slate-300 mb-1">Akses Pengguna</p>
-                            <div class="grid grid-cols-2 gap-2">
-                                <div>
-                                    <label class="block text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-0.5">Username Pengguna</label>
-                                    <input type="text" x-model="newViewerUser" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
+                        <div class="border-t border-slate-200 dark:border-slate-800 pt-3 space-y-3">
+                            <div>
+                                <p class="font-bold text-slate-700 dark:text-slate-300 mb-1">Akses Lihat & Unduh PDF (Operator Unduh)</p>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="block text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-0.5">Username Unduh & Lihat</label>
+                                        <input type="text" x-model="newExporterUser" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-0.5">Password Unduh & Lihat</label>
+                                        <div class="relative">
+                                            <input :type="showExporterPassword ? 'text' : 'password'" x-model="newExporterPass" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 pr-8 text-xs">
+                                            <button type="button" @click="showExporterPassword = !showExporterPassword" class="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-600">
+                                                <i class="fa-solid text-[11px]" :class="showExporterPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+                                            </button>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div>
-                                    <label class="block text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-0.5">Password Pengguna</label>
-                                    <div class="relative">
-                                        <input :type="showViewerPassword ? 'text' : 'password'" x-model="newViewerPass" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 pr-8 text-xs">
-                                        <button type="button" @click="showViewerPassword = !showViewerPassword" class="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-600">
-                                            <i class="fa-solid text-[11px]" :class="showViewerPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
-                                        </button>
+                            </div>
+
+                            <div>
+                                <p class="font-bold text-slate-700 dark:text-slate-300 mb-1">Akses Pengguna Murni Lihat (`Sikep`)</p>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="block text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-0.5">Username Pengguna</label>
+                                        <input type="text" x-model="newViewerUser" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 text-xs">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-0.5">Password Pengguna</label>
+                                        <div class="relative">
+                                            <input :type="showViewerPassword ? 'text' : 'password'" x-model="newViewerPass" class="w-full bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-white border border-slate-200 rounded-xl p-2 pr-8 text-xs">
+                                            <button type="button" @click="showViewerPassword = !showViewerPassword" class="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-600">
+                                                <i class="fa-solid text-[11px]" :class="showViewerPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -1651,16 +1659,21 @@
 
                 savedAdminUser: 'Kepeguh1',
                 savedAdminPass: 'Rahasia29317!',
+                savedExporterUser: 'Kapusuh1',
+                savedExporterPass: 'Kapusuh1234567',
+                newExporterUser: 'Kapusuh1',
+                newExporterPass: 'Kapusuh1234567',
                 savedViewerUser: 'Sikep',
                 savedViewerPass: 'Sikep1234567',
-                newViewerUser: 'Sikep1',
-                newViewerPass: 'Sikep12345678',
+                newViewerUser: 'Sikep',
+                newViewerPass: 'Sikep1234567',
 
                 newUsername: '',
                 newPassword: '',
                 confirmPassword: '',
                 showNewPassword: false,
                 showConfirmPassword: false,
+                showExporterPassword: false,
                 showViewerPassword: false,
                 settingsMsg: '',
                 settingsSuccess: false,
@@ -1909,10 +1922,14 @@
 
                     this.savedAdminUser = localStorage.getItem('sikep_admin_user') || 'Kepeguh1';
                     this.savedAdminPass = localStorage.getItem('sikep_admin_pass') || 'Rahasia29317!';
+                    this.savedExporterUser = localStorage.getItem('sikep_exporter_user') || 'Kapusuh1';
+                    this.savedExporterPass = localStorage.getItem('sikep_exporter_pass') || 'Kapusuh1234567';
                     this.savedViewerUser = localStorage.getItem('sikep_viewer_user') || 'Sikep';
                     this.savedViewerPass = localStorage.getItem('sikep_viewer_pass') || 'Sikep1234567';
                     
                     this.newUsername = this.savedAdminUser;
+                    this.newExporterUser = this.savedExporterUser;
+                    this.newExporterPass = this.savedExporterPass;
                     this.newViewerUser = this.savedViewerUser;
                     this.newViewerPass = this.savedViewerPass;
 
@@ -1957,15 +1974,21 @@
                         if (auth && auth.adminUser && auth.adminPass) {
                             this.savedAdminUser = auth.adminUser;
                             this.savedAdminPass = auth.adminPass;
+                            this.savedExporterUser = auth.exporterUser || this.savedExporterUser;
+                            this.savedExporterPass = auth.exporterPass || this.savedExporterPass;
                             this.savedViewerUser = auth.viewerUser || this.savedViewerUser;
                             this.savedViewerPass = auth.viewerPass || this.savedViewerPass;
 
                             localStorage.setItem('sikep_admin_user', this.savedAdminUser);
                             localStorage.setItem('sikep_admin_pass', this.savedAdminPass);
+                            localStorage.setItem('sikep_exporter_user', this.savedExporterUser);
+                            localStorage.setItem('sikep_exporter_pass', this.savedExporterPass);
                             localStorage.setItem('sikep_viewer_user', this.savedViewerUser);
                             localStorage.setItem('sikep_viewer_pass', this.savedViewerPass);
 
                             this.newUsername = this.savedAdminUser;
+                            this.newExporterUser = this.savedExporterUser;
+                            this.newExporterPass = this.savedExporterPass;
                             this.newViewerUser = this.savedViewerUser;
                             this.newViewerPass = this.savedViewerPass;
                         }
@@ -2467,6 +2490,10 @@
                 },
 
                 downloadTabPdf() {
+                    if (this.userRole !== 'admin' && this.userRole !== 'export_viewer') {
+                        this.showToast('Akun ini hanya memiliki hak akses murni melihat data.', 'warning');
+                        return;
+                    }
                     try {
                         const { jsPDF } = window.jspdf;
                         const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: [215, 330] });
@@ -2576,6 +2603,8 @@
                     const inputPass = (this.password || '').trim();
                     const adminUser = (this.savedAdminUser || 'Kepeguh1').trim().toLowerCase();
                     const adminPass = (this.savedAdminPass || 'Rahasia29317!').trim();
+                    const exporterUser = (this.savedExporterUser || 'Kapusuh1').trim().toLowerCase();
+                    const exporterPass = (this.savedExporterPass || 'Kapusuh1234567').trim();
                     const viewerUser = (this.savedViewerUser || 'Sikep').trim().toLowerCase();
                     const viewerPass = (this.savedViewerPass || 'Sikep1234567').trim();
 
@@ -2585,6 +2614,13 @@
                         this.loginError = false;
                         localStorage.setItem('sikep_user_login', this.savedAdminUser);
                         localStorage.setItem('sikep_user_role', 'admin');
+                    } else if (inputUser === exporterUser && inputPass === exporterPass) {
+                        this.isLoggedIn = true;
+                        this.userRole = 'export_viewer';
+                        if (this.activeTab === 'drive') this.activeTab = 'dashboard';
+                        this.loginError = false;
+                        localStorage.setItem('sikep_user_login', this.savedExporterUser);
+                        localStorage.setItem('sikep_user_role', 'export_viewer');
                     } else if (inputUser === viewerUser && inputPass === viewerPass) {
                         this.isLoggedIn = true;
                         this.userRole = 'viewer';
@@ -2606,11 +2642,15 @@
                     }
                     this.savedAdminUser = this.newUsername.trim();
                     this.savedAdminPass = this.newPassword;
-                    this.savedViewerUser = this.newViewerUser.trim() || 'user';
-                    this.savedViewerPass = this.newViewerPass || 'user123';
+                    this.savedExporterUser = this.newExporterUser.trim() || 'Kapusuh1';
+                    this.savedExporterPass = this.newExporterPass || 'Kapusuh1234567';
+                    this.savedViewerUser = this.newViewerUser.trim() || 'Sikep';
+                    this.savedViewerPass = this.newViewerPass || 'Sikep1234567';
 
                     localStorage.setItem('sikep_admin_user', this.savedAdminUser);
                     localStorage.setItem('sikep_admin_pass', this.savedAdminPass);
+                    localStorage.setItem('sikep_exporter_user', this.savedExporterUser);
+                    localStorage.setItem('sikep_exporter_pass', this.savedExporterPass);
                     localStorage.setItem('sikep_viewer_user', this.savedViewerUser);
                     localStorage.setItem('sikep_viewer_pass', this.savedViewerPass);
 
@@ -2625,6 +2665,8 @@
                                     auth: {
                                         adminUser: this.savedAdminUser,
                                         adminPass: this.savedAdminPass,
+                                        exporterUser: this.savedExporterUser,
+                                        exporterPass: this.savedExporterPass,
                                         viewerUser: this.savedViewerUser,
                                         viewerPass: this.savedViewerPass
                                     }
